@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kitchen Inventory — Stage 1</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#ffffff; --text:#1f2328; --muted:#6b7280;
+    --accent:#2f7d4f; --accent-soft:#e6f2ea; --border:#e5e7eb; --danger:#b42318;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.5}
+  header{background:var(--card);border-bottom:1px solid var(--border);
+         padding:14px 20px;display:flex;justify-content:space-between;align-items:center;
+         position:sticky;top:0;z-index:10}
+  header h1{font-size:1.1rem;margin:0}
+  .lang-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;
+            padding:8px 14px;font-size:.9rem;cursor:pointer}
+  main{max-width:860px;margin:0 auto;padding:20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;
+        padding:18px;margin-bottom:18px}
+  h2{font-size:1rem;margin:0 0 12px}
+  .search-row{display:flex;gap:8px}
+  input[type="text"]{flex:1;padding:12px 14px;border:1px solid var(--border);
+                     border-radius:10px;font-size:1rem;background:#fff;color:var(--text)}
+  input[type="text"]:focus{outline:2px solid var(--accent);border-color:transparent}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:10px;
+       padding:12px 18px;font-size:1rem;cursor:pointer;white-space:nowrap}
+  .btn.secondary{background:var(--accent-soft);color:var(--accent)}
+  .suggestions{margin-top:10px;border:1px solid var(--border);border-radius:10px;
+               overflow:hidden;background:#fff;display:none}
+  .suggestion{padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;
+              border-bottom:1px solid var(--border);font-size:.95rem}
+  .suggestion:last-child{border-bottom:none}
+  .suggestion:hover{background:var(--accent-soft)}
+  .suggestion .cat{color:var(--muted);font-size:.8rem;margin-left:auto}
+  .servings{display:flex;gap:8px;flex-wrap:wrap}
+  .serving-btn{padding:10px 18px;border:1px solid var(--border);border-radius:10px;
+               background:#fff;cursor:pointer;font-size:.95rem;color:var(--text)}
+  .serving-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .inv-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;
+            background:#fff;position:relative}
+  .inv-thumb{width:100%;height:100px;display:flex;align-items:center;justify-content:center;
+             font-size:2.4rem;background:var(--accent-soft);overflow:hidden}
+  .inv-thumb img{width:100%;height:100%;object-fit:cover}
+  .inv-name{padding:8px 10px;font-size:.9rem;font-weight:600}
+  .inv-name small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
+  .remove{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;
+          border:none;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:1rem;line-height:1}
+  .photo-btn{display:block;width:100%;border:none;background:none;color:var(--accent);
+             font-size:.8rem;padding:6px;cursor:pointer;border-top:1px solid var(--border)}
+  .empty{color:var(--muted);font-size:.95rem;text-align:center;padding:18px 0}
+  .hint{color:var(--muted);font-size:.82rem;margin-top:8px}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+  [dir="rtl"] .suggestion .cat{margin-left:0;margin-right:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Kitchen Inventory</h1>
+  <button class="lang-btn" id="langBtn">العربية</button>
+</header>
+
+<main>
+  <!-- Search + add -->
+  <section class="card">
+    <h2 id="addHeading">Add an ingredient you have</h2>
+    <div class="search-row">
+      <input type="text" id="searchInput" autocomplete="off" />
+      <button class="btn" id="addBtn">+</button>
+    </div>
+    <div class="suggestions" id="suggestions"></div>
+    <p class="hint" id="addHint"></p>
+  </section>
+
+  <!-- Servings -->
+  <section class="card">
+    <h2 id="servingHeading">Cooking for</h2>
+    <div class="servings" id="servings"></div>
+  </section>
+
+  <!-- Inventory -->
+  <section class="card">
+    <h2 id="invHeading">What's at home</h2>
+    <div class="inv-grid" id="invGrid"></div>
+    <p class="empty" id="emptyMsg"></p>
+  </section>
+</main>
+
+<footer>Stage 1 — kitchen inventory. Nutrition &amp; recipes coming next.</footer>
+
+<input type="file" id="photoInput" accept="image/*" hidden />
+
+<script>
+/* ---------- Ingredient database (bilingual) ---------- */
+const INGREDIENTS = [
+  {id:"apple", en:"Apple", ar:"تفاح", cat:"fruit", emoji:"🍎"},
+  {id:"banana", en:"Banana", ar:"موز", cat:"fruit", emoji:"🍌"},
+  {id:"orange", en:"Orange", ar:"برتقال", cat:"fruit", emoji:"🍊"},
+  {id:"strawberry", en:"Strawberry", ar:"فراولة", cat:"fruit", emoji:"🍓"},
+  {id:"grapes", en:"Grapes", ar:"عنب", cat:"fruit", emoji:"🍇"},
+  {id:"watermelon", en:"Watermelon", ar:"بطيخ", cat:"fruit", emoji:"🍉"},
+  {id:"mango", en:"Mango", ar:"مانجو", cat:"fruit", emoji:"🥭"},
+  {id:"lemon", en:"Lemon", ar:"ليمون", cat:"fruit", emoji:"🍋"},
+  {id:"peach", en:"Peach", ar:"خوخ", cat:"fruit", emoji:"🍑"},
+  {id:"pear", en:"Pear", ar:"كمثرى", cat:"fruit", emoji:"🍐"},
+  {id:"tomato", en:"Tomato", ar:"طماطم", cat:"veg", emoji:"🍅"},
+  {id:"potato", en:"Potato", ar:"بطاطس", cat:"veg", emoji:"🥔"},
+  {id:"onion", en:"Onion", ar:"بصل", cat:"veg", emoji:"🧅"},
+  {id:"garlic", en:"Garlic", ar:"ثوم", cat:"veg", emoji:"🧄"},
+  {id:"carrot", en:"Carrot", ar:"جزر", cat:"veg", emoji:"🥕"},
+  {id:"cucumber", en:"Cucumber", ar:"خيار", cat:"veg", emoji:"🥒"},
+  {id:"lettuce", en:"Lettuce", ar:"خس", cat:"veg", emoji:"🥬"},
+  {id:"spinach", en:"Spinach", ar:"سبانخ", cat:"veg", emoji:"🥬"},
+  {id:"broccoli", en:"Broccoli", ar:"بروكلي", cat:"veg", emoji:"🥦"},
+  {id:"bell_pepper", en:"Bell pepper", ar:"فلفل حلو", cat:"veg", emoji:"🫑"},
+  {id:"eggplant", en:"Eggplant", ar:"باذنجان", cat:"veg", emoji:"🍆"},
+  {id:"zucchini", en:"Zucchini", ar:"كوسا", cat:"veg", emoji:"🥒"},
+  {id:"cabbage", en:"Cabbage", ar:"ملفوف", cat:"veg", emoji:"🥬"},
+  {id:"corn", en:"Corn", ar:"ذرة", cat:"veg", emoji:"🌽"},
+  {id:"peas", en:"Peas", ar:"بازلاء", cat:"veg", emoji:"🫛"},
+  {id:"mushroom", en:"Mushroom", ar:"فطر", cat:"veg", emoji:"🍄"},
+  {id:"chicken", en:"Chicken", ar:"دجاج", cat:"protein", emoji:"🍗"},
+  {id:"beef", en:"Beef", ar:"لحم بقري", cat:"protein", emoji:"🥩"},
+  {id:"lamb", en:"Lamb", ar:"لحم غنم", cat:"protein", emoji:"🍖"},
+  {id:"fish", en:"Fish", ar:"سمك", cat:"protein", emoji:"🐟"},
+  {id:"eggs", en:"Eggs", ar:"بيض", cat:"protein", emoji:"🥚"},
+  {id:"shrimp", en:"Shrimp", ar:"جمبري", cat:"protein", emoji:"🦐"},
+  {id:"lentils", en:"Lentils", ar:"عدس", cat:"protein", emoji:"🫘"},
+  {id:"chickpeas", en:"Chickpeas", ar:"حمص", cat:"protein", emoji:"🫘"},
+  {id:"beans", en:"Beans", ar:"فاصوليا", cat:"protein", emoji:"🫘"},
+  {id:"tofu", en:"Tofu", ar:"توفو", cat:"protein", emoji:"🧈"},
+  {id:"rice", en:"Rice", ar:"أرز", cat:"grain", emoji:"🍚"},
+  {id:"pasta", en:"Pasta", ar:"مكرونة", cat:"grain", emoji:"🍝"},
+  {id:"bread", en:"Bread", ar:"خبز", cat:"grain", emoji:"🍞"},
+  {id:"oats", en:"Oats", ar:"شوفان", cat:"grain", emoji:"🥣"},
+  {id:"flour", en:"Flour", ar:"دقيق", cat:"grain", emoji:"🌾"},
+  {id:"couscous", en:"Couscous", ar:"كسكس", cat:"grain", emoji:"🍚"},
+  {id:"milk", en:"Milk", ar:"حليب", cat:"dairy", emoji:"🥛"},
+  {id:"yogurt", en:"Yogurt", ar:"زبادي", cat:"dairy", emoji:"🥛"},
+  {id:"cheese", en:"Cheese", ar:"جبن", cat:"dairy", emoji:"🧀"},
+  {id:"butter", en:"Butter", ar:"زبدة", cat:"dairy", emoji:"🧈"},
+  {id:"cream", en:"Cream", ar:"كريمة", cat:"dairy", emoji:"🥛"},
+  {id:"olive_oil", en:"Olive oil", ar:"زيت زيتون", cat:"fat", emoji:"🫒"},
+  {id:"oil", en:"Oil", ar:"زيت", cat:"fat", emoji:"🛢️"},
+  {id:"almonds", en:"Almonds", ar:"لوز", cat:"nut", emoji:"🌰"},
+  {id:"walnuts", en:"Walnuts", ar:"جوز", cat:"nut", emoji:"🌰"},
+  {id:"peanuts", en:"Peanuts", ar:"فول سوداني", cat:"nut", emoji:"🥜"},
+  {id:"salt", en:"Salt", ar:"ملح", cat:"spice", emoji:"🧂"},
+  {id:"pepper", en:"Black pepper", ar:"فلفل أسود", cat:"spice", emoji:"🧂"},
+  {id:"cumin", en:"Cumin", ar:"كمون", cat:"spice", emoji:"🧂"},
+  {id:"cinnamon", en:"Cinnamon", ar:"قرفة", cat:"spice", emoji:"🧂"},
+  {id:"paprika", en:"Paprika", ar:"بابريكا", cat:"spice", emoji:"🌶️"},
+  {id:"turmeric", en:"Turmeric", ar:"كركم", cat:"spice", emoji:"🧂"},
+  {id:"honey", en:"Honey", ar:"عسل", cat:"other", emoji:"🍯"},
+  {id:"sugar", en:"Sugar", ar:"سكر", cat:"other", emoji:"🍬"},
+  {id:"water", en:"Water", ar:"ماء", cat:"other", emoji:"💧"}
+];
+
+const CATS = {
+  fruit:{en:"Fruit", ar:"فاكهة"},
+  veg:{en:"Vegetable", ar:"خضار"},
+  protein:{en:"Protein", ar:"بروتين"},
+  grain:{en:"Grain", ar:"حبوب"},
+  dairy:{en:"Dairy", ar:"ألبان"},
+  fat:{en:"Fat", ar:"دهون"},
+  nut:{en:"Nut", ar:"مكسرات"},
+  spice:{en:"Spice", ar:"توابل"},
+  other:{en:"Other", ar:"أخرى"}
+};
+
+/* ---------- i18n ---------- */
+const I18N = {
+  en:{
+    title:"Kitchen Inventory",
+    langBtn:"العربية",
+    addHeading:"Add an ingredient you have",
+    addHint:"Type a name and pick from the suggestions. Press + to add.",
+    placeholder:"Search… e.g. tomato, rice, chicken",
+    servingHeading:"Cooking for",
+    people:"people",
+    invHeading:"What's at home",
+    empty:"Nothing yet. Add ingredients above.",
+    photoBtn:"Change photo",
+    suggestionEmpty:"No matches. Try a simpler word.",
+    deleteTitle:"Remove"
+  },
+  ar:{
+    title:"مخزون المطبخ",
+    langBtn:"English",
+    addHeading:"أضف مكوّناً متوفراً لديك",
+    addHint:"اكتب الاسم واختر من الاقتراحات. اضغط + للإضافة.",
+    placeholder:"ابحث… مثلاً طماطم، أرز، دجاج",
+    servingHeading:"الطبخ لـ",
+    people:"أشخاص",
+    invHeading:"المتوفر في المنزل",
+    empty:"لا يوجد شيء بعد. أضف المكوّنات أعلاه.",
+    photoBtn:"تغيير الصورة",
+    suggestionEmpty:"لا نتائج. جرّب كلمة أبسط.",
+    deleteTitle:"إزالة"
+  }
+};
+
+/* ---------- State ---------- */
+let lang = localStorage.getItem("lang") || "en";
+let inventory = JSON.parse(localStorage.getItem("inventory") || "[]");
+let servings = parseInt(localStorage.getItem("servings") || "1", 10);
+let pendingPhotoIngredientId = null;
+
+const $ = id => document.getElementById(id);
+const t = key => I18N[lang][key];
+
+/* ---------- Helpers ---------- */
+function save(){
+  localStorage.setItem("lang", lang);
+  localStorage.setItem("inventory", JSON.stringify(inventory));
+  localStorage.setItem("servings", String(servings));
+}
+function ingredientById(id){ return INGREDIENTS.find(i => i.id === id); }
+function ingredientName(ing){ return lang === "ar" ? ing.ar : ing.en; }
+function categoryName(cat){ return CATS[cat] ? CATS[cat][lang] : cat; }
+
+/* ---------- Render ---------- */
+function renderChrome(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $("title").textContent = t("title");
+  $("langBtn").textContent = t("langBtn");
+  $("addHeading").textContent = t("addHeading");
+  $("addHint").textContent = t("addHint");
+  $("searchInput").placeholder = t("placeholder");
+  $("servingHeading").textContent = t("servingHeading");
+  $("invHeading").textContent = t("invHeading");
+  $("emptyMsg").textContent = t("empty");
+}
+
+function renderServings(){
+  const box = $("servings");
+  box.innerHTML = "";
+  [1,2,3,4].forEach(n => {
+    const b = document.createElement("button");
+    b.className = "serving-btn" + (n === servings ? " active" : "");
+    b.textContent = n === 4 ? "4+" : String(n);
+    b.onclick = () => { servings = n; save(); renderServings(); };
+    box.appendChild(b);
+  });
+  const label = document.createElement("span");
+  label.style.cssText = "align-self:center;color:#6b7280;font-size:.9rem;margin-inline-start:8px";
+  label.textContent = t("people");
+  box.appendChild(label);
+}
+
+function renderInventory(){
+  const grid = $("invGrid");
+  grid.innerHTML = "";
+  $("emptyMsg").style.display = inventory.length ? "none" : "block";
+  inventory.forEach(item => {
+    const ing = ingredientById(item.id);
+    if (!ing) return;
+    const card = document.createElement("div");
+    card.className = "inv-item";
+
+    const thumb = document.createElement("div");
+    thumb.className = "inv-thumb";
+    if (item.photo){
+      const img = document.createElement("img");
+      img.src = item.photo;
+      img.alt = ingredientName(ing);
+      thumb.appendChild(img);
+    } else {
+      thumb.textContent = ing.emoji;
+    }
+
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.title = t("deleteTitle");
+    remove.textContent = "×";
+    remove.onclick = () => {
+      inventory = inventory.filter(x => x.id !== item.id);
+      save(); renderInventory();
+    };
+
+    const name = document.createElement("div");
+    name.className = "inv-name";
+    name.textContent = ingredientName(ing);
+    const cat = document.createElement("small");
+    cat.textContent = categoryName(ing.cat);
+    name.appendChild(cat);
+
+    const photoBtn = document.createElement("button");
+    photoBtn.className = "photo-btn";
+    photoBtn.textContent = t("photoBtn");
+    photoBtn.onclick = () => {
+      pendingPhotoIngredientId = item.id;
+      $("photoInput").click();
+    };
+
+    card.append(thumb, remove, name, photoBtn);
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- Search suggestions ---------- */
+function showSuggestions(query){
+  const box = $("suggestions");
+  const q = query.trim().toLowerCase();
+  if (!q){ box.style.display = "none"; box.innerHTML = ""; return; }
+
+  const matches = INGREDIENTS.filter(ing => {
+    if (inventory.some(x => x.id === ing.id)) return false;
+    return ing.en.toLowerCase().includes(q) || ing.ar.includes(query.trim());
+  }).slice(0, 8);
+
+  box.innerHTML = "";
+  if (!matches.length){
+    const d = document.createElement("div");
+    d.className = "suggestion";
+    d.style.color = "#6b7280";
+    d.textContent = t("suggestionEmpty");
+    box.appendChild(d);
+    box.style.display = "block";
+    return;
+  }
+  matches.forEach(ing => {
+    const d = document.createElement("div");
+    d.className = "suggestion";
+    const e = document.createElement("span");
+    e.textContent = ing.emoji;
+    const n = document.createElement("span");
+    n.textContent = ingredientName(ing);
+    const c = document.createElement("span");
+    c.className = "cat";
+    c.textContent = categoryName(ing.cat);
+    d.append(e, n, c);
+    d.onclick = () => addIngredient(ing.id);
+    box.appendChild(d);
+  });
+  box.style.display = "block";
+}
+
+function addIngredient(id){
+  if (!inventory.some(x => x.id === id)){
+    inventory.push({id, photo:null});
+    save();
+  }
+  $("searchInput").value = "";
+  $("suggestions").style.display = "none";
+  renderInventory();
+}
+
+/* ---------- Photo upload (auto-resize) ---------- */
+function handlePhoto(file){
+  if (!file || !pendingPhotoIngredientId) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 400;
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+      const item = inventory.find(x => x.id === pendingPhotoIngredientId);
+      if (item){ item.photo = dataUrl; save(); renderInventory(); }
+      pendingPhotoIngredientId = null;
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ---------- Events ---------- */
+$("searchInput").addEventListener("input", e => showSuggestions(e.target.value));
+$("addBtn").onclick = () => {
+  const q = $("searchInput").value.trim().toLowerCase();
+  if (!q) return;
+  const exact = INGREDIENTS.find(ing =>
+    ing.en.toLowerCase() === q || ing.ar === q.trim());
+  if (exact){ addIngredient(exact.id); return; }
+  const first = INGREDIENTS.find(ing =>
+    ing.en.toLowerCase().includes(q) || ing.ar.includes(q.trim()));
+  if (first) addIngredient(first.id);
+};
+$("searchInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("addBtn").click();
+});
+$("photoInput").addEventListener("change", e => handlePhoto(e.target.files[0]));
+$("langBtn").onclick = () => {
+  lang = lang === "en" ? "ar" : "en";
+  save(); renderChrome(); renderServings(); renderInventory();
+};
+document.addEventListener("click", e => {
+  if (!e.target.closest(".card")) $("suggestions").style.display = "none";
+});
+
+/* ---------- Init ---------- */
+renderChrome();
+renderServings();
+renderInventory();
+</script>
+</body>
+</html>
