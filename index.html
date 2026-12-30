@@ -1,407 +1,190 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kitchen Inventory — Stage 1</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitchen Inventory</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gochi+Hand&family=Marhey:wght@500;700&family=Tajawal:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f7f7f5; --card:#ffffff; --text:#1f2328; --muted:#6b7280;
-    --accent:#2f7d4f; --accent-soft:#e6f2ea; --border:#e5e7eb; --danger:#b42318;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;
-       background:var(--bg);color:var(--text);line-height:1.5}
-  header{background:var(--card);border-bottom:1px solid var(--border);
-         padding:14px 20px;display:flex;justify-content:space-between;align-items:center;
-         position:sticky;top:0;z-index:10}
-  header h1{font-size:1.1rem;margin:0}
-  .lang-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;
-            padding:8px 14px;font-size:.9rem;cursor:pointer}
-  main{max-width:860px;margin:0 auto;padding:20px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;
-        padding:18px;margin-bottom:18px}
-  h2{font-size:1rem;margin:0 0 12px}
-  .search-row{display:flex;gap:8px}
-  input[type="text"]{flex:1;padding:12px 14px;border:1px solid var(--border);
-                     border-radius:10px;font-size:1rem;background:#fff;color:var(--text)}
-  input[type="text"]:focus{outline:2px solid var(--accent);border-color:transparent}
-  .btn{background:var(--accent);color:#fff;border:none;border-radius:10px;
-       padding:12px 18px;font-size:1rem;cursor:pointer;white-space:nowrap}
-  .btn.secondary{background:var(--accent-soft);color:var(--accent)}
-  .suggestions{margin-top:10px;border:1px solid var(--border);border-radius:10px;
-               overflow:hidden;background:#fff;display:none}
-  .suggestion{padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;
-              border-bottom:1px solid var(--border);font-size:.95rem}
-  .suggestion:last-child{border-bottom:none}
-  .suggestion:hover{background:var(--accent-soft)}
-  .suggestion .cat{color:var(--muted);font-size:.8rem;margin-left:auto}
-  .servings{display:flex;gap:8px;flex-wrap:wrap}
-  .serving-btn{padding:10px 18px;border:1px solid var(--border);border-radius:10px;
-               background:#fff;cursor:pointer;font-size:.95rem;color:var(--text)}
-  .serving-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-  .inv-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;
-            background:#fff;position:relative}
-  .inv-thumb{width:100%;height:100px;display:flex;align-items:center;justify-content:center;
-             font-size:2.4rem;background:var(--accent-soft);overflow:hidden}
-  .inv-thumb img{width:100%;height:100%;object-fit:cover}
-  .inv-name{padding:8px 10px;font-size:.9rem;font-weight:600}
-  .inv-name small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
-  .remove{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;
-          border:none;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:1rem;line-height:1}
-  .photo-btn{display:block;width:100%;border:none;background:none;color:var(--accent);
-             font-size:.8rem;padding:6px;cursor:pointer;border-top:1px solid var(--border)}
-  .empty{color:var(--muted);font-size:.95rem;text-align:center;padding:18px 0}
-  .hint{color:var(--muted);font-size:.82rem;margin-top:8px}
-  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
-  [dir="rtl"] .suggestion .cat{margin-left:0;margin-right:auto}
+:root{--bg:#fff5f8;--card:#fff;--text:#3d0f1f;--muted:#9b6b7c;--accent:#f06fa4;--soft:#ffe3ee;--border:#f7d4e1;--burg:#6e1434;--burg2:#4a0b22;--chrome:#b8c2cf}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Patrick Hand","Tajawal",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+html[lang="ar"] body{font-family:"Tajawal",sans-serif}
+header{background:linear-gradient(90deg,#ffd6e7,#fff0f6,#ffd6e7);border-bottom:2px solid var(--burg);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+h1{font-family:"Gochi Hand","Marhey",cursive;font-size:1.5rem;margin:0;color:var(--burg);display:flex;gap:8px;align-items:center}
+html[lang="ar"] h1{font-family:"Marhey",cursive}
+.star{background:linear-gradient(135deg,#fff,#9aa6b5,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.acts{display:flex;gap:8px}
+button{font-family:inherit;cursor:pointer}
+.btn,.lang{background:linear-gradient(180deg,#ff7eb6,#e14b88);color:#fff;border:1px solid #c93a74;border-radius:999px;padding:9px 16px;font-size:.95rem;box-shadow:0 4px 12px rgba(240,111,164,.35)}
+.btn.sec{background:linear-gradient(180deg,#fff,#e8ecf1);color:var(--burg);border:1px solid var(--chrome)}
+.btn.burg{background:linear-gradient(180deg,#8a1c43,#5c0f28);border-color:var(--burg2)}
+main{max-width:860px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--burg);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 6px 20px rgba(240,111,164,.1)}
+h2{font-size:1.15rem;margin:0 0 12px;color:var(--burg)}
+.safe{background:linear-gradient(135deg,#fff0f6,#f9e5ee);border:1.5px dashed var(--accent);border-radius:16px;padding:14px;margin-bottom:14px;color:var(--burg)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:14px;font-size:1rem;font-family:inherit;background:#fff;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 15px;border:1.5px solid var(--border);border-radius:999px;background:#fff;font-size:.9rem;color:var(--text)}
+.chip.on{background:linear-gradient(180deg,#ff7eb6,#e14b88);color:#fff;border-color:#c93a74}
+.res{background:linear-gradient(135deg,#fff,#fff5f8);border:2px solid var(--burg);border-radius:20px;padding:18px;text-align:center}
+.bmi{display:inline-flex;gap:10px;align-items:center;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#f5f7fa,#c3cfdd,#fff,#9aa6b5);border:1.5px solid #9aa6b5;color:var(--burg2);margin:8px 0}
+.bmi b{font-family:"Gochi Hand",cursive;font-size:1.4rem}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.m{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:10px}
+.m b{display:block;font-size:1.1rem;color:var(--burg)}
+.m small{color:var(--muted);font-size:.78rem}
+.row{display:flex;gap:8px}
+.sug{margin-top:8px;border:1px solid var(--border);border-radius:14px;background:#fff;display:none;overflow:hidden}
+.sug div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;gap:10px}
+.sug div:hover{background:var(--soft)}
+.srv{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sbtn{padding:9px 16px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--text)}
+.sbtn.on{background:var(--burg);color:#fff;border-color:var(--burg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.item{border:1px solid var(--border);border-radius:18px;background:#fff;overflow:hidden;position:relative}
+.thumb{height:100px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:linear-gradient(135deg,#ffe3ee,#ffd0e2)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.name{padding:8px 10px;font-weight:600;font-size:.92rem}
+.name small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
+.del{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(74,11,34,.8);color:#fff}
+.pbtn{width:100%;border:none;background:none;color:var(--burg);padding:6px;border-top:1px solid var(--border);font-family:inherit;font-size:.82rem}
+.hidden{display:none!important}
+.top{background:linear-gradient(90deg,#5c0f28,#8a1c43);color:#ffe6f0;border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:.92rem}
+.hint{color:var(--muted);font-size:.82rem;margin-top:8px}
+.empty{text-align:center;color:var(--muted);padding:16px 0}
 </style>
 </head>
 <body>
 <header>
-  <h1 id="title">Kitchen Inventory</h1>
-  <button class="lang-btn" id="langBtn">العربية</button>
+  <h1><span class="star">✦</span><span id="tTitle">Kitchen Inventory</span></h1>
+  <div class="acts">
+    <button class="btn sec hidden" id="editBtn">Edit info</button>
+    <button class="lang" id="langBtn">العربية</button>
+  </div>
 </header>
-
 <main>
-  <!-- Search + add -->
-  <section class="card">
-    <h2 id="addHeading">Add an ingredient you have</h2>
-    <div class="search-row">
-      <input type="text" id="searchInput" autocomplete="off" />
-      <button class="btn" id="addBtn">+</button>
+  <div id="obView">
+    <div class="card">
+      <div class="safe"><strong id="sT">This is a safe space.</strong> <span id="sB">No one sees your numbers but you. No need to lie — accurate answers give accurate calories and recipes.</span></div>
+      <h2 id="hOb">Tell us about you</h2>
+      <div class="g2" style="margin-bottom:12px">
+        <div><label id="lAge">Age</label><input type="number" id="age" placeholder="25"></div>
+        <div><label id="lSex">Biological sex</label><select id="sex"><option value="female">Female</option><option value="male">Male</option></select></div>
+        <div><label id="lH">Height (cm)</label><input type="number" id="h" placeholder="165"></div>
+        <div><label id="lW">Weight (kg)</label><input type="number" id="w" placeholder="60"></div>
+      </div>
+      <label id="lG">Goal</label><div class="chips" id="gChips" style="margin-bottom:12px"></div>
+      <label id="lA">Activity level</label><div class="chips" id="aChips" style="margin-bottom:12px"></div>
+      <label id="lD">Diet preferences</label><div class="chips" id="dChips" style="margin-bottom:12px"></div>
+      <label id="lTm">Cooking time</label><div class="chips" id="tChips" style="margin-bottom:16px"></div>
+      <button class="btn burg" id="calcBtn" style="width:100%">See my snapshot →</button>
     </div>
-    <div class="suggestions" id="suggestions"></div>
-    <p class="hint" id="addHint"></p>
-  </section>
-
-  <!-- Servings -->
-  <section class="card">
-    <h2 id="servingHeading">Cooking for</h2>
-    <div class="servings" id="servings"></div>
-  </section>
-
-  <!-- Inventory -->
-  <section class="card">
-    <h2 id="invHeading">What's at home</h2>
-    <div class="inv-grid" id="invGrid"></div>
-    <p class="empty" id="emptyMsg"></p>
-  </section>
+    <div class="card hidden" id="resCard">
+      <h2 id="hRes">Your snapshot</h2>
+      <div class="res">
+        <div id="bmiLbl" style="color:var(--muted);font-size:.88rem"></div>
+        <div class="bmi"><span>BMI</span><b id="bmiNum">--</b></div>
+        <div id="bmiTxt" style="font-size:.95rem"></div>
+        <div style="margin-top:10px"><span id="cLbl">Daily target:</span> <b id="cNum" style="color:var(--burg);font-size:1.25rem">--</b> <span id="cUnit">kcal</span></div>
+        <div class="macros">
+          <div class="m"><b id="mP">--g</b><small id="lP">Protein</small></div>
+          <div class="m"><b id="mC">--g</b><small id="lC">Carbs</small></div>
+          <div class="m"><b id="mF">--g</b><small id="lF">Fat</small></div>
+        </div>
+        <p class="hint" id="note"></p>
+      </div>
+      <button class="btn" id="goKitchen" style="width:100%;margin-top:14px">Go to my kitchen →</button>
+    </div>
+  </div>
+  <div id="kView" class="hidden">
+    <div class="top" id="topBar"></div>
+    <section class="card">
+      <h2 id="hAdd">Add an ingredient you have</h2>
+      <div class="row"><input id="q" placeholder="Search…"><button class="btn" id="addBtn">+</button></div>
+      <div class="sug" id="sug"></div>
+    </section>
+    <section class="card"><h2 id="hSrv">Cooking for</h2><div class="srv" id="srv"></div></section>
+    <section class="card"><h2 id="hInv">What's at home</h2><div class="grid" id="invGrid"></div><p class="empty" id="empty"></p></section>
+  </div>
 </main>
-
-<footer>Stage 1 — kitchen inventory. Nutrition &amp; recipes coming next.</footer>
-
-<input type="file" id="photoInput" accept="image/*" hidden />
-
-<script>
-/* ---------- Ingredient database (bilingual) ---------- */
-const INGREDIENTS = [
-  {id:"apple", en:"Apple", ar:"تفاح", cat:"fruit", emoji:"🍎"},
-  {id:"banana", en:"Banana", ar:"موز", cat:"fruit", emoji:"🍌"},
-  {id:"orange", en:"Orange", ar:"برتقال", cat:"fruit", emoji:"🍊"},
-  {id:"strawberry", en:"Strawberry", ar:"فراولة", cat:"fruit", emoji:"🍓"},
-  {id:"grapes", en:"Grapes", ar:"عنب", cat:"fruit", emoji:"🍇"},
-  {id:"watermelon", en:"Watermelon", ar:"بطيخ", cat:"fruit", emoji:"🍉"},
-  {id:"mango", en:"Mango", ar:"مانجو", cat:"fruit", emoji:"🥭"},
-  {id:"lemon", en:"Lemon", ar:"ليمون", cat:"fruit", emoji:"🍋"},
-  {id:"peach", en:"Peach", ar:"خوخ", cat:"fruit", emoji:"🍑"},
-  {id:"pear", en:"Pear", ar:"كمثرى", cat:"fruit", emoji:"🍐"},
-  {id:"tomato", en:"Tomato", ar:"طماطم", cat:"veg", emoji:"🍅"},
-  {id:"potato", en:"Potato", ar:"بطاطس", cat:"veg", emoji:"🥔"},
-  {id:"onion", en:"Onion", ar:"بصل", cat:"veg", emoji:"🧅"},
-  {id:"garlic", en:"Garlic", ar:"ثوم", cat:"veg", emoji:"🧄"},
-  {id:"carrot", en:"Carrot", ar:"جزر", cat:"veg", emoji:"🥕"},
-  {id:"cucumber", en:"Cucumber", ar:"خيار", cat:"veg", emoji:"🥒"},
-  {id:"lettuce", en:"Lettuce", ar:"خس", cat:"veg", emoji:"🥬"},
-  {id:"spinach", en:"Spinach", ar:"سبانخ", cat:"veg", emoji:"🥬"},
-  {id:"broccoli", en:"Broccoli", ar:"بروكلي", cat:"veg", emoji:"🥦"},
-  {id:"bell_pepper", en:"Bell pepper", ar:"فلفل حلو", cat:"veg", emoji:"🫑"},
-  {id:"eggplant", en:"Eggplant", ar:"باذنجان", cat:"veg", emoji:"🍆"},
-  {id:"zucchini", en:"Zucchini", ar:"كوسا", cat:"veg", emoji:"🥒"},
-  {id:"cabbage", en:"Cabbage", ar:"ملفوف", cat:"veg", emoji:"🥬"},
-  {id:"corn", en:"Corn", ar:"ذرة", cat:"veg", emoji:"🌽"},
-  {id:"peas", en:"Peas", ar:"بازلاء", cat:"veg", emoji:"🫛"},
-  {id:"mushroom", en:"Mushroom", ar:"فطر", cat:"veg", emoji:"🍄"},
-  {id:"chicken", en:"Chicken", ar:"دجاج", cat:"protein", emoji:"🍗"},
-  {id:"beef", en:"Beef", ar:"لحم بقري", cat:"protein", emoji:"🥩"},
-  {id:"lamb", en:"Lamb", ar:"لحم غنم", cat:"protein", emoji:"🍖"},
-  {id:"fish", en:"Fish", ar:"سمك", cat:"protein", emoji:"🐟"},
-  {id:"eggs", en:"Eggs", ar:"بيض", cat:"protein", emoji:"🥚"},
-  {id:"shrimp", en:"Shrimp", ar:"جمبري", cat:"protein", emoji:"🦐"},
-  {id:"lentils", en:"Lentils", ar:"عدس", cat:"protein", emoji:"🫘"},
-  {id:"chickpeas", en:"Chickpeas", ar:"حمص", cat:"protein", emoji:"🫘"},
-  {id:"beans", en:"Beans", ar:"فاصوليا", cat:"protein", emoji:"🫘"},
-  {id:"tofu", en:"Tofu", ar:"توفو", cat:"protein", emoji:"🧈"},
-  {id:"rice", en:"Rice", ar:"أرز", cat:"grain", emoji:"🍚"},
-  {id:"pasta", en:"Pasta", ar:"مكرونة", cat:"grain", emoji:"🍝"},
-  {id:"bread", en:"Bread", ar:"خبز", cat:"grain", emoji:"🍞"},
-  {id:"oats", en:"Oats", ar:"شوفان", cat:"grain", emoji:"🥣"},
-  {id:"flour", en:"Flour", ar:"دقيق", cat:"grain", emoji:"🌾"},
-  {id:"couscous", en:"Couscous", ar:"كسكس", cat:"grain", emoji:"🍚"},
-  {id:"milk", en:"Milk", ar:"حليب", cat:"dairy", emoji:"🥛"},
-  {id:"yogurt", en:"Yogurt", ar:"زبادي", cat:"dairy", emoji:"🥛"},
-  {id:"cheese", en:"Cheese", ar:"جبن", cat:"dairy", emoji:"🧀"},
-  {id:"butter", en:"Butter", ar:"زبدة", cat:"dairy", emoji:"🧈"},
-  {id:"cream", en:"Cream", ar:"كريمة", cat:"dairy", emoji:"🥛"},
-  {id:"olive_oil", en:"Olive oil", ar:"زيت زيتون", cat:"fat", emoji:"🫒"},
-  {id:"oil", en:"Oil", ar:"زيت", cat:"fat", emoji:"🛢️"},
-  {id:"almonds", en:"Almonds", ar:"لوز", cat:"nut", emoji:"🌰"},
-  {id:"walnuts", en:"Walnuts", ar:"جوز", cat:"nut", emoji:"🌰"},
-  {id:"peanuts", en:"Peanuts", ar:"فول سوداني", cat:"nut", emoji:"🥜"},
-  {id:"salt", en:"Salt", ar:"ملح", cat:"spice", emoji:"🧂"},
-  {id:"pepper", en:"Black pepper", ar:"فلفل أسود", cat:"spice", emoji:"🧂"},
-  {id:"cumin", en:"Cumin", ar:"كمون", cat:"spice", emoji:"🧂"},
-  {id:"cinnamon", en:"Cinnamon", ar:"قرفة", cat:"spice", emoji:"🧂"},
-  {id:"paprika", en:"Paprika", ar:"بابريكا", cat:"spice", emoji:"🌶️"},
-  {id:"turmeric", en:"Turmeric", ar:"كركم", cat:"spice", emoji:"🧂"},
-  {id:"honey", en:"Honey", ar:"عسل", cat:"other", emoji:"🍯"},
-  {id:"sugar", en:"Sugar", ar:"سكر", cat:"other", emoji:"🍬"},
-  {id:"water", en:"Water", ar:"ماء", cat:"other", emoji:"💧"}
-];
-
-const CATS = {
-  fruit:{en:"Fruit", ar:"فاكهة"},
-  veg:{en:"Vegetable", ar:"خضار"},
-  protein:{en:"Protein", ar:"بروتين"},
-  grain:{en:"Grain", ar:"حبوب"},
-  dairy:{en:"Dairy", ar:"ألبان"},
-  fat:{en:"Fat", ar:"دهون"},
-  nut:{en:"Nut", ar:"مكسرات"},
-  spice:{en:"Spice", ar:"توابل"},
-  other:{en:"Other", ar:"أخرى"}
-};
-
-/* ---------- i18n ---------- */
-const I18N = {
-  en:{
-    title:"Kitchen Inventory",
-    langBtn:"العربية",
-    addHeading:"Add an ingredient you have",
-    addHint:"Type a name and pick from the suggestions. Press + to add.",
-    placeholder:"Search… e.g. tomato, rice, chicken",
-    servingHeading:"Cooking for",
-    people:"people",
-    invHeading:"What's at home",
-    empty:"Nothing yet. Add ingredients above.",
-    photoBtn:"Change photo",
-    suggestionEmpty:"No matches. Try a simpler word.",
-    deleteTitle:"Remove"
-  },
-  ar:{
-    title:"مخزون المطبخ",
-    langBtn:"English",
-    addHeading:"أضف مكوّناً متوفراً لديك",
-    addHint:"اكتب الاسم واختر من الاقتراحات. اضغط + للإضافة.",
-    placeholder:"ابحث… مثلاً طماطم، أرز، دجاج",
-    servingHeading:"الطبخ لـ",
-    people:"أشخاص",
-    invHeading:"المتوفر في المنزل",
-    empty:"لا يوجد شيء بعد. أضف المكوّنات أعلاه.",
-    photoBtn:"تغيير الصورة",
-    suggestionEmpty:"لا نتائج. جرّب كلمة أبسط.",
-    deleteTitle:"إزالة"
-  }
-};
-
-/* ---------- State ---------- */
-let lang = localStorage.getItem("lang") || "en";
-let inventory = JSON.parse(localStorage.getItem("inventory") || "[]");
-let servings = parseInt(localStorage.getItem("servings") || "1", 10);
-let pendingPhotoIngredientId = null;
-
-const $ = id => document.getElementById(id);
-const t = key => I18N[lang][key];
-
-/* ---------- Helpers ---------- */
-function save(){
-  localStorage.setItem("lang", lang);
-  localStorage.setItem("inventory", JSON.stringify(inventory));
-  localStorage.setItem("servings", String(servings));
+<input type="file" id="file" accept="image/*" hidden><script>
+const ING=[
+["apple","Apple","تفاح","fruit","🍎"],["banana","Banana","موز","fruit","🍌"],["orange","Orange","برتقال","fruit","🍊"],["strawberry","Strawberry","فراولة","fruit","🍓"],["grapes","Grapes","عنب","fruit","🍇"],["watermelon","Watermelon","بطيخ","fruit","🍉"],["mango","Mango","مانجو","fruit","🥭"],["lemon","Lemon","ليمون","fruit","🍋"],["peach","Peach","خوخ","fruit","🍑"],["pear","Pear","كمثرى","fruit","🍐"],
+["tomato","Tomato","طماطم","veg","🍅"],["potato","Potato","بطاطس","veg","🥔"],["onion","Onion","بصل","veg","🧅"],["garlic","Garlic","ثوم","veg","🧄"],["carrot","Carrot","جزر","veg","🥕"],["cucumber","Cucumber","خيار","veg","🥒"],["lettuce","Lettuce","خس","veg","🥬"],["spinach","Spinach","سبانخ","veg","🥬"],["broccoli","Broccoli","بروكلي","veg","🥦"],["pepper","Bell pepper","فلفل حلو","veg","🫑"],["eggplant","Eggplant","باذنجان","veg","🍆"],["zucchini","Zucchini","كوسا","veg","🥒"],["cabbage","Cabbage","ملفوف","veg","🥬"],["corn","Corn","ذرة","veg","🌽"],["peas","Peas","بازلاء","veg","🫛"],["mushroom","Mushroom","فطر","veg","🍄"],
+["chicken","Chicken","دجاج","protein","🍗"],["beef","Beef","لحم بقري","protein","🥩"],["lamb","Lamb","لحم غنم","protein","🍖"],["fish","Fish","سمك","protein","🐟"],["eggs","Eggs","بيض","protein","🥚"],["shrimp","Shrimp","جمبري","protein","🦐"],["lentils","Lentils","عدس","protein","🫘"],["chickpeas","Chickpeas","حمص","protein","🫘"],["beans","Beans","فاصوليا","protein","🫘"],["tofu","Tofu","توفو","protein","🧈"],
+["rice","Rice","أرز","grain","🍚"],["pasta","Pasta","مكرونة","grain","🍝"],["bread","Bread","خبز","grain","🍞"],["oats","Oats","شوفان","grain","🥣"],["flour","Flour","دقيق","grain","🌾"],["couscous","Couscous","كسكس","grain","🍚"],
+["milk","Milk","حليب","dairy","🥛"],["yogurt","Yogurt","زبادي","dairy","🥛"],["cheese","Cheese","جبن","dairy","🧀"],["butter","Butter","زبدة","dairy","🧈"],["cream","Cream","كريمة","dairy","🥛"],
+["olive oil","Olive oil","زيت زيتون","fat","🫒"],["oil","Oil","زيت","fat","🛢️"],
+["almonds","Almonds","لوز","nut","🌰"],["walnuts","Walnuts","جوز","nut","🌰"],["peanuts","Peanuts","فول سوداني","nut","🥜"],
+["salt","Salt","ملح","spice","🧂"],["black pepper","Black pepper","فلفل أسود","spice","🧂"],["cumin","Cumin","كمون","spice","🧂"],["cinnamon","Cinnamon","قرفة","spice","🧂"],["paprika","Paprika","بابريكا","spice","🌶️"],["turmeric","Turmeric","كركم","spice","🧂"],
+["honey","Honey","عسل","other","🍯"],["sugar","Sugar","سكر","other","🍬"],["water","Water","ماء","other","💧"]
+].map(a=>({id:a[0],en:a[1],ar:a[2],cat:a[3],emoji:a[4]}));
+const CATS={fruit:["Fruit","فاكهة"],veg:["Vegetable","خضار"],protein:["Protein","بروتين"],grain:["Grain","حبوب"],dairy:["Dairy","ألبان"],fat:["Fat","دهون"],nut:["Nut","مكسرات"],spice:["Spice","توابل"],other:["Other","أخرى"]};
+const GOALS=[["lose","Lose weight","إنقاص الوزن"],["maintain","Maintain weight","الحفاظ على الوزن"],["gain","Gain weight","زيادة الوزن"],["healthy","Healthy habits","عادات صحية"]];
+const ACTS=[["sedentary","Mostly sitting","جلوس غالباً",1.2],["light","Light activity","نشاط خفيف",1.375],["moderate","Moderate activity","نشاط متوسط",1.55],["active","Very active","نشاط عالي",1.725]];
+const DIETS=[["omnivore","Omnivore","كل شيء"],["vegetarian","Vegetarian","نباتي"],["vegan","Vegan","نباتي صرف"],["pescatarian","Pescatarian","أسماك"],["halal","Halal","حلال"],["glutenfree","Gluten-free","خالٍ من الغلوتين"],["dairyfree","Dairy-free","خالٍ من الألبان"]];
+const TIMES=[["quick","Under 20 min","أقل من 20 دقيقة"],["medium","20–40 min","20–40 دقيقة"],["long","40+ min","أكثر من 40 دقيقة"]];
+const TXT={
+en:{title:"Kitchen Inventory",lang:"العربية",sT:"This is a safe space.",sB:"No one sees your numbers but you. No need to lie — accurate answers give accurate calories and recipes.",hOb:"Tell us about you",lAge:"Age",lSex:"Biological sex",lH:"Height (cm)",lW:"Weight (kg)",lG:"Goal",lA:"Activity level",lD:"Diet preferences",lTm:"Cooking time",calc:"See my snapshot →",hRes:"Your snapshot",bmiLbl:"Your BMI is",cLbl:"Daily target:",cUnit:"kcal",lP:"Protein",lC:"Carbs",lF:"Fat",note:"Estimates based on Mifflin-St Jeor. Not medical advice.",go:"Go to my kitchen →",edit:"Edit info",hAdd:"Add an ingredient you have",hSrv:"Cooking for",hInv:"What's at home",people:"people",empty:"Nothing yet. Add ingredients above.",photo:"Change photo",noMatch:"No matches.",add:"Add",target:"Daily target:"},
+ar:{title:"مخزون المطبخ",lang:"English",sT:"هذه مساحة آمنة.",sB:"لا أحد يرى أرقامك غيرك. لا داعي للكذب — الإجابات الدقيقة تعطيك سعرات ووصفات مناسبة.",hOb:"أخبرنا عنك",lAge:"العمر",lSex:"الجنس البيولوجي",lH:"الطول (سم)",lW:"الوزن (كجم)",lG:"هدفك",lA:"مستوى النشاط",lD:"تفضيلات الطعام",lTm:"وقت الطبخ",calc:"اعرض ملخصي →",hRes:"ملخصك",bmiLbl:"مؤشر كتلة جسمك",cLbl:"الهدف اليومي:",cUnit:"سعرة",lP:"بروتين",lC:"كربوهيدرات",lF:"دهون",note:"تقديرات بناءً على معادلة ميفلين-سانت جور. ليست نصيحة طبية.",go:"اذهب إلى مطبخي →",edit:"تعديل المعلومات",hAdd:"أضف مكوّناً",hSrv:"الطبخ لـ",hInv:"المتوفر في المنزل",people:"أشخاص",empty:"لا يوجد شيء بعد.",photo:"تغيير الصورة",noMatch:"لا نتائج.",add:"إضافة",target:"الهدف اليومي:"}};
+let lang=localStorage.getItem("lang")||"en";
+let inv=JSON.parse(localStorage.getItem("inv")||"[]");
+let srv=+(localStorage.getItem("srv")||1);
+let prof=JSON.parse(localStorage.getItem("prof")||"null");
+let dG="maintain",dA="light",dD=["omnivore"],dT="medium",pend=null;
+const $=id=>document.getElementById(id);
+const t=k=>TXT[lang][k];
+const nm=i=>lang==="ar"?i.ar:i.en;
+const ct=c=>CATS[c][lang==="ar"?1:0];
+function save(){localStorage.setItem("lang",lang);localStorage.setItem("inv",JSON.stringify(inv));localStorage.setItem("srv",srv);if(prof)localStorage.setItem("prof",JSON.stringify(prof));}
+function chips(el,arr,sel,fn){el.innerHTML="";arr.forEach(x=>{let id=x[0]||x.id,en=x[1]||x.en,ar=x[2]||x.ar;let b=document.createElement("button");b.className="chip"+(sel(id)?" on":"");b.textContent=lang==="ar"?ar:en;b.onclick=()=>{fn(id);renderOb();};el.appendChild(b);});}
+function renderOb(){
+document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+["title","lang","sT","sB","hOb","lAge","lSex","lH","lW","lG","lA","lD","lTm","calc","hRes","cLbl","cUnit","lP","lC","lF","note","go","edit","hAdd","hSrv","hInv","photo"].forEach(k=>{let el=$("t"+k)||$(k+"Btn")||$({title:"tTitle",lang:"langBtn",calc:"calcBtn",go:"goKitchen",edit:"editBtn",hAdd:"hAdd",hSrv:"hSrv",hInv:"hInv"}[k]||"");if(el&&t(k))el.textContent=t(k);});
+chips($("gChips"),GOALS,id=>dG===id,id=>dG=id);
+chips($("aChips"),ACTS,id=>dA===id,id=>dA=id);
+chips($("dChips"),DIETS,id=>dD.includes(id),id=>{if(id==="omnivore")dD=["omnivore"];else{dD=dD.filter(x=>x!=="omnivore");dD.includes(id)?dD=dD.filter(x=>x!==id):dD.push(id);}});
+chips($("tChips"),TIMES,id=>dT===id,id=>dT=id);
 }
-function ingredientById(id){ return INGREDIENTS.find(i => i.id === id); }
-function ingredientName(ing){ return lang === "ar" ? ing.ar : ing.en; }
-function categoryName(cat){ return CATS[cat] ? CATS[cat][lang] : cat; }
-
-/* ---------- Render ---------- */
-function renderChrome(){
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  $("title").textContent = t("title");
-  $("langBtn").textContent = t("langBtn");
-  $("addHeading").textContent = t("addHeading");
-  $("addHint").textContent = t("addHint");
-  $("searchInput").placeholder = t("placeholder");
-  $("servingHeading").textContent = t("servingHeading");
-  $("invHeading").textContent = t("invHeading");
-  $("emptyMsg").textContent = t("empty");
+function calc(){
+let age=+$("age").value,sex=$("sex").value,h=+$("h").value,w=+$("w").value;
+if(!age||!h||!w){alert(lang==="ar"?"أدخل العمر والطول والوزن":"Enter age, height, weight.");return;}
+let bmi=w/Math.pow(h/100,2),bmr=10*w+6.25*h-5*age+(sex==="male"?5:-161);
+let act=ACTS.find(a=>a[0]===dA)[3],c=bmr*act;if(dG==="lose")c*=.82;if(dG==="gain")c*=1.15;c=Math.round(c/10)*10;
+let p=Math.round(w*(dG==="lose"?1.8:1.4)),f=Math.round(c*.27/9),cb=Math.round((c-p*4-f*9)/4);
+prof={age,sex,h,w,bmi,c,p,cb,f,goal:dG,act:dA,diet:dD,time:dT};save();
+$("resCard").classList.remove("hidden");$("bmiNum").textContent=bmi.toFixed(1);$("cNum").textContent=c;$("mP").textContent=p+"g";$("mC").textContent=cb+"g";$("mF").textContent=f+"g";
+$("bmiTxt").textContent=bmi<18.5?(lang==="ar"?"نقص وزن — سنركز على التغذية.":"Underweight — we'll focus on nourishment."):bmi<25?(lang==="ar"?"نطاق صحي — توازن جميل.":"Healthy range — nice balance."):bmi<30?(lang==="ar"?"زيادة طفيفة — تغييرات صغيرة أفضل.":"Slightly above — small changes work best."):(lang==="ar"?"نطاق مرتفع — سنبقي الأمور لطيفة.":"Higher range — gentle and realistic.");
+$("resCard").scrollIntoView({behavior:"smooth"});
 }
-
-function renderServings(){
-  const box = $("servings");
-  box.innerHTML = "";
-  [1,2,3,4].forEach(n => {
-    const b = document.createElement("button");
-    b.className = "serving-btn" + (n === servings ? " active" : "");
-    b.textContent = n === 4 ? "4+" : String(n);
-    b.onclick = () => { servings = n; save(); renderServings(); };
-    box.appendChild(b);
-  });
-  const label = document.createElement("span");
-  label.style.cssText = "align-self:center;color:#6b7280;font-size:.9rem;margin-inline-start:8px";
-  label.textContent = t("people");
-  box.appendChild(label);
+function renderK(){
+document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$("tTitle").textContent=t("title");$("langBtn").textContent=t("lang");$("hAdd").textContent=t("hAdd");$("hSrv").textContent=t("hSrv");$("hInv").textContent=t("hInv");$("q").placeholder=t("add");
+$("topBar").innerHTML=prof?`<b>${t("target")}</b> ${prof.c} ${t("cUnit")} · ${t("lP")} ${prof.p}g · ${t("lC")} ${prof.cb}g · ${t("lF")} ${prof.f}g`:"";
+$("srv").innerHTML="";[1,2,3,4].forEach(n=>{let b=document.createElement("button");b.className="sbtn"+(n===srv?" on":"");b.textContent=n===4?"4+":n;b.onclick=()=>{srv=n;save();renderK();};$("srv").appendChild(b);});
+let lbl=document.createElement("span");lbl.textContent=t("people");$("srv").appendChild(lbl);
+$("invGrid").innerHTML="";$("empty").style.display=inv.length?"none":"block";$("empty").textContent=t("empty");
+inv.forEach(it=>{let i=ING.find(x=>x.id===it.id);if(!i)return;let d=document.createElement("div");d.className="item";
+let th=document.createElement("div");th.className="thumb";if(it.photo){let im=document.createElement("img");im.src=it.photo;th.appendChild(im);}else th.textContent=i.emoji;
+let del=document.createElement("button");del.className="del";del.textContent="×";del.onclick=()=>{inv=inv.filter(x=>x.id!==it.id);save();renderK();};
+let n=document.createElement("div");n.className="name";n.textContent=nm(i);let s=document.createElement("small");s.textContent=ct(i.cat);n.appendChild(s);
+let pb=document.createElement("button");pb.className="pbtn";pb.textContent=t("photo");pb.onclick=()=>{pend=it.id;$("file").click();};
+d.append(th,del,n,pb);$("invGrid").appendChild(d);});
 }
-
-function renderInventory(){
-  const grid = $("invGrid");
-  grid.innerHTML = "";
-  $("emptyMsg").style.display = inventory.length ? "none" : "block";
-  inventory.forEach(item => {
-    const ing = ingredientById(item.id);
-    if (!ing) return;
-    const card = document.createElement("div");
-    card.className = "inv-item";
-
-    const thumb = document.createElement("div");
-    thumb.className = "inv-thumb";
-    if (item.photo){
-      const img = document.createElement("img");
-      img.src = item.photo;
-      img.alt = ingredientName(ing);
-      thumb.appendChild(img);
-    } else {
-      thumb.textContent = ing.emoji;
-    }
-
-    const remove = document.createElement("button");
-    remove.className = "remove";
-    remove.title = t("deleteTitle");
-    remove.textContent = "×";
-    remove.onclick = () => {
-      inventory = inventory.filter(x => x.id !== item.id);
-      save(); renderInventory();
-    };
-
-    const name = document.createElement("div");
-    name.className = "inv-name";
-    name.textContent = ingredientName(ing);
-    const cat = document.createElement("small");
-    cat.textContent = categoryName(ing.cat);
-    name.appendChild(cat);
-
-    const photoBtn = document.createElement("button");
-    photoBtn.className = "photo-btn";
-    photoBtn.textContent = t("photoBtn");
-    photoBtn.onclick = () => {
-      pendingPhotoIngredientId = item.id;
-      $("photoInput").click();
-    };
-
-    card.append(thumb, remove, name, photoBtn);
-    grid.appendChild(card);
-  });
-}
-
-/* ---------- Search suggestions ---------- */
-function showSuggestions(query){
-  const box = $("suggestions");
-  const q = query.trim().toLowerCase();
-  if (!q){ box.style.display = "none"; box.innerHTML = ""; return; }
-
-  const matches = INGREDIENTS.filter(ing => {
-    if (inventory.some(x => x.id === ing.id)) return false;
-    return ing.en.toLowerCase().includes(q) || ing.ar.includes(query.trim());
-  }).slice(0, 8);
-
-  box.innerHTML = "";
-  if (!matches.length){
-    const d = document.createElement("div");
-    d.className = "suggestion";
-    d.style.color = "#6b7280";
-    d.textContent = t("suggestionEmpty");
-    box.appendChild(d);
-    box.style.display = "block";
-    return;
-  }
-  matches.forEach(ing => {
-    const d = document.createElement("div");
-    d.className = "suggestion";
-    const e = document.createElement("span");
-    e.textContent = ing.emoji;
-    const n = document.createElement("span");
-    n.textContent = ingredientName(ing);
-    const c = document.createElement("span");
-    c.className = "cat";
-    c.textContent = categoryName(ing.cat);
-    d.append(e, n, c);
-    d.onclick = () => addIngredient(ing.id);
-    box.appendChild(d);
-  });
-  box.style.display = "block";
-}
-
-function addIngredient(id){
-  if (!inventory.some(x => x.id === id)){
-    inventory.push({id, photo:null});
-    save();
-  }
-  $("searchInput").value = "";
-  $("suggestions").style.display = "none";
-  renderInventory();
-}
-
-/* ---------- Photo upload (auto-resize) ---------- */
-function handlePhoto(file){
-  if (!file || !pendingPhotoIngredientId) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const maxW = 400;
-      const scale = Math.min(1, maxW / img.width);
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
-      const item = inventory.find(x => x.id === pendingPhotoIngredientId);
-      if (item){ item.photo = dataUrl; save(); renderInventory(); }
-      pendingPhotoIngredientId = null;
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-/* ---------- Events ---------- */
-$("searchInput").addEventListener("input", e => showSuggestions(e.target.value));
-$("addBtn").onclick = () => {
-  const q = $("searchInput").value.trim().toLowerCase();
-  if (!q) return;
-  const exact = INGREDIENTS.find(ing =>
-    ing.en.toLowerCase() === q || ing.ar === q.trim());
-  if (exact){ addIngredient(exact.id); return; }
-  const first = INGREDIENTS.find(ing =>
-    ing.en.toLowerCase().includes(q) || ing.ar.includes(q.trim()));
-  if (first) addIngredient(first.id);
-};
-$("searchInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") $("addBtn").click();
-});
-$("photoInput").addEventListener("change", e => handlePhoto(e.target.files[0]));
-$("langBtn").onclick = () => {
-  lang = lang === "en" ? "ar" : "en";
-  save(); renderChrome(); renderServings(); renderInventory();
-};
-document.addEventListener("click", e => {
-  if (!e.target.closest(".card")) $("suggestions").style.display = "none";
-});
-
-/* ---------- Init ---------- */
-renderChrome();
-renderServings();
-renderInventory();
+function showSug(q){let box=$("sug");q=q.trim().toLowerCase();if(!q){box.style.display="none";return;}let m=ING.filter(i=>!inv.some(x=>x.id===i.id)&&(i.en.toLowerCase().includes(q)||i.ar.includes(q))).slice(0,8);box.innerHTML="";if(!m.length){box.innerHTML=`<div style="color:var(--muted)">${t("noMatch")}</div>`;box.style.display="block";return;}m.forEach(i=>{let d=document.createElement("div");d.innerHTML=`<span>${i.emoji}</span><span>${nm(i)}</span>`;d.onclick=()=>{inv.push({id:i.id,photo:null});save();$("q").value="";box.style.display="none";renderK();};box.appendChild(d);});box.style.display="block";}
+$("q").oninput=e=>showSug(e.target.value);
+$("addBtn").onclick=()=>{let q=$("q").value.trim().toLowerCase();if(!q)return;let f=ING.find(i=>i.en.toLowerCase()===q||i.ar===q)||ING.find(i=>i.en.toLowerCase().includes(q)||i.ar.includes(q));if(f){inv.push({id:f.id,photo:null});save();$("q").value="";renderK();}};
+$("file").onchange=e=>{let file=e.target.files[0];if(!file||!pend)return;let r=new FileReader();r.onload=ev=>{let im=new Image();im.onload=()=>{let c=document.createElement("canvas"),sc=Math.min(1,400/im.width);c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);let item=inv.find(x=>x.id===pend);if(item){item.photo=c.toDataURL("image/jpeg",.8);save();renderK();}pend=null;};im.src=ev.target.result;};r.readAsDataURL(file);};
+$("langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";save();if($("kView").classList.contains("hidden"))renderOb();else renderK();};
+$("calcBtn").onclick=calc;
+$("goKitchen").onclick=()=>{$("obView").classList.add("hidden");$("kView").classList.remove("hidden");$("editBtn").classList.remove("hidden");renderK();};
+$("editBtn").onclick=()=>{$("kView").classList.add("hidden");$("obView").classList.remove("hidden");renderOb();};
+renderOb();
+if(prof){$("age").value=prof.age;$("sex").value=prof.sex;$("h").value=prof.h;$("w").value=prof.w;dG=prof.goal;dA=prof.act;dD=prof.diet;dT=prof.time;calc();}
 </script>
 </body>
 </html>
