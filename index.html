@@ -245,7 +245,7 @@ let inv=JSON.parse(localStorage.getItem("inv")||"[]");
 let srv=+(localStorage.getItem("srv")||1);
 let prof=JSON.parse(localStorage.getItem("prof")||"null");
 let pend=null,step=0,dropped=null,currentTab="kitchen",activeRecipe=null;
-let draft={age:"",sex:"female",h:"",w:"",tw:"",goal:["maintain"],act:"light",diet:["omnivore"],time:"medium",meals:"3",snacks:"some",water:"mid",rel:"love",allergy:"",cycleLen:"28",lastPeriod:""};
+let draft={age:"",sex:"female",h:"",w:"",tw:[],goal:["maintain"],act:"light",diet:["omnivore"],time:"medium",meals:"3",snacks:"some",water:"mid",rel:"love",allergy:"",cycleLen:"28",lastPeriod:""};
 const $=id=>document.getElementById(id);
 const t=k=>TXT[lang][k];
 const nm=i=>lang==="ar"?i.ar:i.en;
@@ -256,7 +256,7 @@ function stepsList(){return[
 {id:"sex",title:lang==="ar"?"الجنس البيولوجي":"Biological sex",sub:"",type:"sel",opts:[["female","Female","أنثى"],["male","Male","ذكر"]]},
 {id:"h",title:lang==="ar"?"طولك؟ (سم)":"Height? (cm)",sub:"e.g. 165",type:"num",ph:"165"},
 {id:"w",title:lang==="ar"?"وزنك الحالي؟ (كجم)":"Current weight? (kg)",sub:"e.g. 60",type:"num",ph:"60"},
-{id:"tw",title:lang==="ar"?"وزنك المستهدف؟ (كجم)":"Target weight? (kg)",sub:"",type:"num",ph:"60"},
+{id:"tw",title:lang==="ar"?"أوزانك المستهدفة (يمكن أكثر من واحد)":"Your target weight(s) — multiple allowed",sub:lang==="ar"?"اكتب رقماً واضغط + لإضافة أكثر من هدف. مثال: 58 ثم 55.":"Type a number and press + to add multiple targets. e.g. 58 then 55.",type:"targets"},
 {id:"goal",title:lang==="ar"?"أهدافك؟ (يمكن اختيار أكثر من هدف)":"Your goals? (choose multiple)",sub:lang==="ar"?"يمكنك اختيار عدة أهداف.":"You can pick multiple.",type:"chips",arr:GOALS,multi:true},
 {id:"act",title:lang==="ar"?"كم تتحرك؟":"How active are you?",sub:"",type:"chips",arr:ACTS,multi:false},
 {id:"diet",title:lang==="ar"?"تفضيلات الطعام":"Diet preferences",sub:lang==="ar"?"اختر ما يناسبك (أكثر من واحد).":"Pick any (multiple).",type:"chips",arr:DIETS,multi:true},
@@ -278,47 +278,55 @@ $("stepLbl").textContent=(step+1)+" / "+S.length;$("prevBtn").style.visibility=s
 $("nextBtn").textContent=step===S.length-1?(lang==="ar"?"اعرض ملخصي →":"See my snapshot →"):(lang==="ar"?"التالي →":"Next →");
 let q=S[step],b=$("fcBody");b.innerHTML="";
 let h=document.createElement("h3");h.textContent=q.title;let s=document.createElement("div");s.className="sub";s.textContent=q.sub;b.append(h,s);
-if(q.type==="num"||q.type==="text"){let inp=document.createElement("input");inp.type=q.type==="num"?"number":"text";inp.placeholder=q.ph||"";inp.value=(q.id==="goal"?draft.goal[0]:draft[q.id])||"";inp.oninput=e=>{if(q.id==="goal")draft.goal=[e.target.value];else draft[q.id]=e.target.value;if(q.id==="tw")renderOb();};b.appendChild(inp);
-if(q.id==="tw"&&draft.tw&&draft.w){let diff=Math.abs(+draft.tw-+draft.w);let n=document.createElement("div");n.className="note-box";n.textContent=diff<3?(lang==="ar"?"فرق بسيط جداً — هدف لطيف!":"Very small change — gentle!"):diff>15?(lang==="ar"?"فرق كبير — قسّمه لمراحل.":"Big difference — split into steps."):(lang==="ar"?"فرق جيد — تغيير تدريجي.":"Nice difference — steady changes.");b.appendChild(n);}}
+if(q.type==="num"||q.type==="text"){let inp=document.createElement("input");inp.type=q.type==="num"?"number":"text";inp.placeholder=q.ph||"";inp.value=draft[q.id]||"";inp.oninput=e=>draft[q.id]=e.target.value;b.appendChild(inp);}
+if(q.type==="targets"){
+  let row=document.createElement("div");row.className="row";
+  let inp=document.createElement("input");inp.type="number";inp.placeholder="e.g. 58";inp.style.flex="1";
+  let add=document.createElement("button");add.className="btn";add.textContent="+";
+  add.onclick=()=>{let v=+inp.value;if(!v||v<30||v>300)return;if(!draft.tw.includes(v))draft.tw.push(v);draft.tw.sort((a,b)=>b-a);inp.value="";renderOb();};
+  row.append(inp,add);b.appendChild(row);
+  let box=document.createElement("div");box.className="chips";box.style.marginTop="10px";
+  draft.tw.forEach(v=>{let chip=document.createElement("button");chip.className="chip on";chip.textContent=v+" kg ✕";chip.onclick=()=>{draft.tw=draft.tw.filter(x=>x!==v);renderOb();};box.appendChild(chip);});
+  b.appendChild(box);
+  if(draft.tw.length&&draft.w){let nearest=draft.tw.reduce((a,b)=>Math.abs(b-draft.w)<Math.abs(a-draft.w)?b:a);let note=document.createElement("div");note.className="note-box";note.textContent=lang==="ar"?`أقرب هدف: ${nearest} كجم (سنحسب السعرات عليه أولاً).`:`Nearest target: ${nearest} kg (calories will aim for this first).`;b.appendChild(note);}
+}
 if(q.type==="sel"){let sel=document.createElement("select");q.opts.forEach(o=>{let op=document.createElement("option");op.value=o[0];op.textContent=lang==="ar"?o[2]:o[1];sel.appendChild(op);});sel.value=draft[q.id];sel.onchange=e=>draft[q.id]=e.target.value;b.appendChild(sel);}
 if(q.type==="chips"){let box=document.createElement("div");box.className="chips";q.arr.forEach(x=>{let id=x[0];let on=q.multi?draft[q.id].includes(id):draft[q.id]===id;let bt=document.createElement("button");bt.className="chip"+(on?" on":"");bt.textContent=lang==="ar"?x[2]:x[1];bt.onclick=()=>{if(q.multi){if(id==="omnivore")draft[q.id]=["omnivore"];else{draft[q.id]=draft[q.id].filter(z=>z!=="omnivore");draft[q.id].includes(id)?draft[q.id]=draft[q.id].filter(z=>z!==id):draft[q.id].push(id);}}else draft[q.id]=id;renderOb();};box.appendChild(bt);});b.appendChild(box);}
 }
 function calc(){
-let age=+draft.age,sex=draft.sex,h=+draft.h,w=+draft.w,tw=+draft.tw||w;
-if(!age||!h||!w||!tw){alert(lang==="ar"?"أكمل الحقول":"Finish fields.");return;}
+let age=+draft.age,sex=draft.sex,h=+draft.h,w=+draft.w;
+if(!age||!h||!w||!draft.tw.length){alert(lang==="ar"?"أكمل العمر والطول والوزن وأضف هدفاً واحداً على الأقل":"Finish age, height, weight, and add at least one target.");return;}
+if(h<3)h=h*100;
+let tw=+draft.tw.reduce((a,b)=>Math.abs(b-w)<Math.abs(a-w)?b:a);
 let minSafe=18.5*Math.pow(h/100,2),safeTarget=tw,safeNote="";
-if(tw<minSafe){safeTarget=minSafe;safeNote=lang==="ar"?"الوزن أقل من الحد الصحي — حسبنا على الحد الآمن.":"Target below healthy range — safe min used.";}
-let diff=w-safeTarget,bmr=sex==="male"?(10*w+6.25*h-5*age+5):(10*w+6.25*h-5*age-161);
-let act=(ACTS.find(a=>a[0]===draft.act)||ACTS[1])[3],maintenance=Math.round(bmr*act);
-let hasLose=draft.goal.includes("lose"),hasGain=draft.goal.includes("gain"),hasMuscle=draft.goal.includes("muscle");
-let dailyAdj=0,pace=0;
-if(hasLose&&diff>0){dailyAdj-=450;pace=0.5;}
-if((hasGain||hasMuscle)&&diff<0){dailyAdj+=300;pace=0.25;}
-let c=maintenance+dailyAdj,floor=sex==="male"?1500:1200;if(c<floor)c=floor;c=Math.round(c/10)*10;
-let weeks=pace>0?Math.ceil(Math.abs(diff)/pace):0;
-let p=Math.round(w*(hasMuscle?2.0:hasLose?1.8:1.4)),f=Math.round(c*0.27/9),cb=Math.max(50,Math.round((c-p*4-f*9)/4));
-let bmi=+(w/Math.pow(h/100,2)).toFixed(1);
+if(tw<minSafe){safeTarget=minSafe;safeNote=lang==="ar"?"الهدف أقل من الحد الصحي — حسبنا على الحد الآمن.":"Target below healthy range — safe minimum used.";}
+let diff=w-safeTarget;
+let bmr=sex==="male"?(10*w+6.25*h-5*age+5):(10*w+6.25*h-5*age-161);
+let actRow=ACTS.find(a=>a[0]===draft.act);let mult=actRow?actRow[3]:1.375;
+let maintenance=Math.round(bmr*mult);
+let adj=0,pace=0;
+if(diff>0.5){adj=-450;pace=0.4;}else if(diff<-0.5){adj=+300;pace=0.25;}
+let c=maintenance+adj;let floor=sex==="male"?1500:1200;if(c<floor)c=floor;
 let periodText="";
-if(sex==="female"&&draft.lastPeriod&&+draft.cycleLen>15){
- let last=new Date(draft.lastPeriod);
- if(!isNaN(last.getTime())){
-  let cyc=+draft.cycleLen,next=new Date(last.getTime()+cyc*86400000),today=new Date();
-  while(next<today)next=new Date(next.getTime()+cyc*86400000);
-  let daysUntil=Math.ceil((next-today)/86400000),daysSince=Math.floor((today-last)/86400000)%cyc;
-  let phase=daysSince<5?(lang==="ar"?"دورة":"Period"):daysSince<cyc-14?(lang==="ar"?"طور الجريب فروت":"Follicular phase"):(lang==="ar"?"طور الجسم الأصفر":"Luteal phase");
-  periodText=lang==="ar"?`الدورة القادمة المتوقعة بعد ${daysUntil} يوم (${next.toISOString().slice(0,10)}). المرحلة: ${phase}.`:`Next period in ${daysUntil} days (${next.toISOString().slice(0,10)}). Phase: ${phase}.`;
-  if(daysSince>=cyc-14)c+=100;
- }
-}
-prof={...draft,age,sex,h,w,tw:Math.round(safeTarget*10)/10,bmi,c,p,cb,f,weeks,safeNote,periodText};save();
+if(sex==="female"&&draft.lastPeriod&&+draft.cycleLen>15){let last=new Date(draft.lastPeriod);if(!isNaN(last.getTime())){let cyc=+draft.cycleLen;let next=new Date(last.getTime()+cyc*86400000);let today=new Date();while(next<today)next=new Date(next.getTime()+cyc*86400000);let daysUntil=Math.ceil((next-today)/86400000);let daysSince=Math.floor((today-last)/86400000)%cyc;let phase=daysSince<5?(lang==="ar"?"دورة":"Period"):daysSince<cyc-14?(lang==="ar"?"طور الجريب فروت":"Follicular phase"):(lang==="ar"?"طور الجسم الأصفر":"Luteal phase");if(daysSince>=cyc-14)c+=100;periodText=lang==="ar"?`الدورة القادمة المتوقعة بعد ${daysUntil} يوم (${next.toISOString().slice(0,10)}). المرحلة: ${phase}.`:`Next period in ${daysUntil} days (${next.toISOString().slice(0,10)}). Phase: ${phase}.`;}}
+c=Math.round(c/10)*10;
+let weeks=pace>0?Math.ceil(Math.abs(diff)/pace):0;
+let hasMuscle=draft.goal.includes("muscle");
+let p=Math.round(w*(hasMuscle?2.0:diff>0?1.8:1.4));
+let f=Math.round(c*0.27/9),cb=Math.max(50,Math.round((c-p*4-f*9)/4));
+let bmi=+(w/Math.pow(h/100,2)).toFixed(1);
+prof={...draft,age,sex,h,w,tw:draft.tw,nearestTarget:Math.round(safeTarget*10)/10,bmi,c,p,cb,f,weeks,safeNote,periodText,maintenance,bmr:Math.round(bmr),mult};
+save();
 $("resCard").classList.remove("hidden");
 $("hRes").textContent=t("hRes");$("bmiLbl").textContent=t("bmiLbl");$("bmiNum").textContent=bmi;
-$("bmiTxt").textContent=bmi<18.5?"Underweight — let's nourish.":bmi<25?"Healthy range — nice balance.":bmi<30?"Slightly above — small steps.":"Higher range — gentle and realistic.";
+$("bmiTxt").textContent=bmi<18.5?(lang==="ar"?"نقص وزن — سنركز على التغذية.":"Underweight — let's nourish."):bmi<25?(lang==="ar"?"نطاق صحي — توازن جميل.":"Healthy range — nice balance."):bmi<30?(lang==="ar"?"زيادة طفيفة — خطوات صغيرة.":"Slightly above — small steps."):(lang==="ar"?"نطاق مرتفع — بلطف وواقعية.":"Higher range — gentle and realistic.");
 let tn=$("targetNote"),notes=[];
+notes.push(`BMR ${Math.round(bmr)} × ${mult} = ${maintenance} kcal`);
+if(diff>0.5)notes.push(`−450 deficit → ${c} kcal`);else if(diff<-0.5)notes.push(`+300 surplus → ${c} kcal`);else notes.push(`Maintenance → ${c} kcal`);
 if(safeNote)notes.push(safeNote);
 if(hasMuscle)notes.push(lang==="ar"?"لبناء العضلات: بروتين أعلى + تمارين مقاومة.":"For muscle: higher protein + strength training.");
 if(weeks>0)notes.push(lang==="ar"?`حوالي ${weeks} أسبوعاً بوتيرة آمنة.`:`About ${weeks} weeks at a safe pace.`);
-tn.textContent=notes.join(" ");tn.classList.toggle("hidden",!notes.length);
+tn.textContent=notes.join(" · ");tn.classList.remove("hidden");
 let pn=$("periodNote");if(periodText){pn.textContent=periodText;pn.classList.remove("hidden");}else pn.classList.add("hidden");
 $("cLbl").textContent=t("cLbl");$("cNum").textContent=c;$("cUnit").textContent=t("cUnit");
 $("mP").textContent=p+"g";$("mC").textContent=cb+"g";$("mF").textContent=f+"g";
