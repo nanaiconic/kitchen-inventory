@@ -10,22 +10,25 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:"Patrick Hand","Tajawal",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
 html[lang="ar"] body{font-family:"Tajawal",sans-serif}
-header{background:linear-gradient(90deg,#ffd6e7,#fff0f6,#ffd6e7);border-bottom:2px solid var(--burg);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-h1{font-family:"Gochi Hand","Marhey",cursive;font-size:1.45rem;margin:0;color:var(--burg);display:flex;gap:6px;align-items:center}
+header{background:linear-gradient(90deg,#ffd6e7,#fff0f6,#ffd6e7);border-bottom:2px solid var(--burg);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:8px}
+h1{font-family:"Gochi Hand","Marhey",cursive;font-size:1.35rem;margin:0;color:var(--burg);display:flex;gap:6px;align-items:center}
 .star{background:linear-gradient(135deg,#fff,#9aa6b5,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 button{font-family:inherit;cursor:pointer}
-.btn,.lang,.icon-btn{background:linear-gradient(180deg,#ff7eb6,#e14b88);color:#fff;border:1px solid #c93a74;border-radius:999px;padding:8px 14px;font-size:.9rem;box-shadow:0 4px 12px rgba(240,111,164,.35)}
-.icon-btn{padding:8px 11px;font-size:1rem}
+.btn,.lang,.icon-btn{background:linear-gradient(180deg,#ff7eb6,#e14b88);color:#fff;border:1px solid #c93a74;border-radius:999px;padding:7px 13px;font-size:.88rem;box-shadow:0 4px 12px rgba(240,111,164,.35)}
+.icon-btn{padding:7px 10px;font-size:.95rem}
 .btn.sec{background:linear-gradient(180deg,#fff,#e8ecf1);color:var(--burg);border:1px solid var(--chrome)}
 .btn.burg{background:linear-gradient(180deg,#8a1c43,#5c0f28);border-color:var(--burg2)}
-main{max-width:840px;margin:0 auto;padding:18px}
-.card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--burg);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 6px 20px rgba(240,111,164,.1)}
-h2{font-size:1.15rem;margin:0 0 12px;color:var(--burg)}
-.safe{background:linear-gradient(135deg,#fff0f6,#f9e5ee);border:1.5px dashed var(--accent);border-radius:16px;padding:14px;margin-bottom:14px;color:var(--burg)}
-input,select,textarea{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:14px;font-size:1rem;font-family:inherit;background:#fff;color:var(--text)}
+.tabs{display:flex;gap:8px;max-width:840px;margin:14px auto 0;padding:0 18px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:999px;border:1.5px solid var(--border);background:#fff;color:var(--burg);font-size:.92rem}
+.tab.on{background:linear-gradient(180deg,#8a1c43,#5c0f28);color:#fff;border-color:var(--burg2)}
+main{max-width:840px;margin:0 auto;padding:14px 18px 30px}
+.card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--burg);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 6px 20px rgba(240,111,164,.1)}
+h2{font-size:1.12rem;margin:0 0 12px;color:var(--burg)}
+.safe{background:linear-gradient(135deg,#fff0f6,#f9e5ee);border:1.5px dashed var(--accent);border-radius:16px;padding:13px;margin-bottom:14px;color:var(--burg)}
+input,select,textarea{width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:14px;font-size:1rem;font-family:inherit;background:#fff;color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:8px 15px;border:1.5px solid var(--border);border-radius:999px;background:#fff;font-size:.9rem;color:var(--text)}
+.chip{padding:8px 14px;border:1.5px solid var(--border);border-radius:999px;background:#fff;font-size:.9rem;color:var(--text)}
 .chip.on{background:linear-gradient(180deg,#ff7eb6,#e14b88);color:#fff;border-color:#c93a74}
 .res{background:linear-gradient(135deg,#fff,#fff5f8);border:2px solid var(--burg);border-radius:20px;padding:18px;text-align:center}
 .bmi{display:inline-flex;gap:10px;align-items:center;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#f5f7fa,#c3cfdd,#fff,#9aa6b5);border:1.5px solid #9aa6b5;color:var(--burg2);margin:8px 0}
@@ -35,65 +38,88 @@ input,select,textarea{width:100%;padding:11px 14px;border:2px solid var(--border
 .m b{display:block;font-size:1.1rem;color:var(--burg)}
 .m small{color:var(--muted);font-size:.78rem}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.sug{margin-top:8px;border:1px solid var(--border);border-radius:14px;background:#fff;display:none;max-height:260px;overflow-y:auto}
-.sug div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;gap:10px}
+.sug{margin-top:8px;border:1px solid var(--border);border-radius:14px;background:#fff;display:none;max-height:240px;overflow-y:auto}
+.sug div{padding:9px 14px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;gap:10px;font-size:.92rem}
 .sug div:hover{background:var(--soft)}
 .srv{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.sbtn{padding:9px 16px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--text)}
+.sbtn{padding:8px 15px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--text)}
 .sbtn.on{background:var(--burg);color:#fff;border-color:var(--burg2)}
-.bowl-stage{position:relative;min-height:380px;padding-bottom:40px;overflow:hidden}
-.bowl{position:relative;margin:40px auto 0;width:min(520px,92%);height:120px;background:linear-gradient(180deg,#fff,#ffe3ee);border:3px solid var(--burg);border-radius:0 0 260px 260px/0 0 130px 130px;box-shadow:inset 0 -12px 24px rgba(110,20,52,.12),0 8px 24px rgba(240,111,164,.25)}
-.bowl::before{content:"";position:absolute;top:-14px;left:-6px;right:-6px;height:28px;background:linear-gradient(90deg,#ffd6e7,#fff0f6,#ffd6e7);border:3px solid var(--burg);border-radius:999px;box-shadow:0 4px 10px rgba(110,20,52,.15)}
-.bowl-items{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:center;padding:12px 24px 16px}
-.item{border:1px solid var(--border);border-radius:16px;background:#fff;overflow:hidden;position:relative;width:120px;box-shadow:0 4px 12px rgba(110,20,52,.15)}
-.falling{position:absolute;left:50%;top:-90px;width:120px;margin-left:-60px;animation:fall 1.1s cubic-bezier(.3,.9,.5,1.25) forwards;z-index:5}
-@keyframes fall{0%{transform:translateY(0) rotate(-8deg);opacity:1}60%{transform:translateY(280px) rotate(4deg);opacity:1}80%{transform:translateY(340px) rotate(-2deg)}100%{transform:translateY(360px) rotate(0);opacity:0}}
-.thumb{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;position:relative;overflow:hidden}
+.bowl-stage{position:relative;min-height:360px;padding-bottom:30px;overflow:hidden}
+.bowl{position:relative;margin:36px auto 0;width:min(520px,94%);height:120px;background:linear-gradient(180deg,#fff,#ffe3ee);border:3px solid var(--burg);border-radius:0 0 260px 260px/0 0 130px 130px;box-shadow:inset 0 -12px 24px rgba(110,20,52,.12),0 8px 24px rgba(240,111,164,.25)}
+.bowl::before{content:"";position:absolute;top:-14px;left:-6px;right:-6px;height:28px;background:linear-gradient(90deg,#ffd6e7,#fff0f6,#ffd6e7);border:3px solid var(--burg);border-radius:999px}
+.bowl-items{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:center;padding:10px 18px 12px}
+.item{border:1px solid var(--border);border-radius:16px;background:#fff;overflow:hidden;position:relative;width:112px;box-shadow:0 4px 12px rgba(110,20,52,.15)}
+.falling{position:absolute;left:50%;top:-90px;width:112px;margin-left:-56px;animation:fall 1s cubic-bezier(.3,.9,.5,1.25) forwards;z-index:5}
+@keyframes fall{0%{transform:translateY(0) rotate(-8deg);opacity:1}60%{transform:translateY(260px) rotate(4deg);opacity:1}100%{transform:translateY(330px) rotate(0);opacity:0}}
+.thumb{height:82px;display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover}
-.palette-btn{position:absolute;bottom:4px;right:4px;border:none;border-radius:50%;width:24px;height:24px;background:rgba(255,255,255,.85);font-size:.85rem}
-.name{padding:6px 8px;font-weight:600;font-size:.85rem}
-.name small{display:block;color:var(--muted);font-weight:400;font-size:.72rem}
-.del{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(74,11,34,.8);color:#fff}
+.palette-btn{position:absolute;bottom:4px;right:4px;border:none;border-radius:50%;width:23px;height:23px;background:rgba(255,255,255,.85);font-size:.8rem}
+.name{padding:5px 7px;font-weight:600;font-size:.8rem}
+.name small{display:block;color:var(--muted);font-weight:400;font-size:.68rem}
+.del{position:absolute;top:4px;left:4px;width:21px;height:21px;border-radius:50%;border:none;background:rgba(74,11,34,.8);color:#fff}
 html[dir="rtl"] .del{left:auto;right:4px}
-.pbtn{width:100%;border:none;background:none;color:var(--burg);padding:5px;border-top:1px solid var(--border);font-family:inherit;font-size:.78rem}
+.pbtn{width:100%;border:none;background:none;color:var(--burg);padding:4px;border-top:1px solid var(--border);font-family:inherit;font-size:.75rem}
 .hidden{display:none!important}
-.top{background:linear-gradient(90deg,#5c0f28,#8a1c43);color:#ffe6f0;border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:.92rem}
-.hint{color:var(--muted);font-size:.82rem;margin-top:8px}
-.dots{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.top{background:linear-gradient(90deg,#5c0f28,#8a1c43);color:#ffe6f0;border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:.88rem}
+.hint{color:var(--muted);font-size:.82rem;margin-top:6px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--border)}
 .dot.on{background:var(--burg);transform:scale(1.2)}
-.fc{background:linear-gradient(135deg,#fff,#fff7fa);border:2px solid var(--border);border-radius:24px;padding:22px;min-height:260px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 26px rgba(240,111,164,.14)}
-.fc h3{margin:0 0 6px;font-size:1.25rem;color:var(--burg)}
-.fc .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
-.fc-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:8px}
-.note-box{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px dashed var(--accent);font-size:.9rem;color:var(--burg)}
-.modal-back{position:fixed;inset:0;background:rgba(61,15,31,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
-.modal{background:#fff;border:2px solid var(--burg);border-radius:22px;padding:18px;max-width:440px;width:100%}
+.fc{background:linear-gradient(135deg,#fff,#fff7fa);border:2px solid var(--border);border-radius:24px;padding:20px;min-height:240px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 26px rgba(240,111,164,.14)}
+.fc h3{margin:0 0 6px;font-size:1.2rem;color:var(--burg)}
+.fc .sub{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+.fc-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px}
+.note-box{margin-top:10px;padding:11px 13px;border-radius:14px;background:var(--soft);border:1px dashed var(--accent);font-size:.88rem;color:var(--burg)}
+.modal-back{position:fixed;inset:0;background:rgba(61,15,31,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal{background:#fff;border:2px solid var(--burg);border-radius:22px;padding:16px;max-width:440px;width:100%;max-height:90vh;overflow-y:auto}
 .modal h3{margin:0 0 8px;color:var(--burg)}
 .swatch-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.swatch{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);cursor:pointer}
-.emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:140px;overflow-y:auto;margin:10px 0}
-.emoji-grid button{font-size:1.3rem;border:1px solid var(--border);border-radius:10px;background:#fff;padding:6px}
-canvas{border:2px dashed var(--accent);border-radius:14px;background:#fff;touch-action:none;width:100%;height:220px}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);cursor:pointer}
+.emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:130px;overflow-y:auto;margin:8px 0}
+.emoji-grid button{font-size:1.25rem;border:1px solid var(--border);border-radius:10px;background:#fff;padding:5px}
+canvas{border:2px dashed var(--accent);border-radius:14px;background:#fff;touch-action:none;width:100%;height:210px}
 .pen-row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
 .pen-dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--border);cursor:pointer}
 .pen-dot.sel{box-shadow:0 0 0 3px var(--burg)}
-.letter{background:var(--soft);border:1.5px dashed var(--accent);border-radius:14px;padding:14px;font-size:.92rem;color:var(--burg);margin:10px 0}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 10px 30px}
-.foot-link{background:none;border:none;color:var(--burg);text-decoration:underline;font-family:inherit;font-size:.85rem;cursor:pointer}
-.countdown{font-family:"Gochi Hand",cursive;font-size:3.4rem;color:var(--burg);text-align:center;padding:16px 0}
+.letter{background:var(--soft);border:1.5px dashed var(--accent);border-radius:14px;padding:13px;font-size:.9rem;color:var(--burg);margin:8px 0}
+.countdown{font-family:"Gochi Hand",cursive;font-size:3.2rem;color:var(--burg);text-align:center;padding:12px 0}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:14px 10px 26px}
+.foot-link{background:none;border:none;color:var(--burg);text-decoration:underline;font-family:inherit;font-size:.82rem;cursor:pointer}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.rec-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 6px 18px rgba(240,111,164,.12);transition:transform .18s}
+.rec-card:hover{transform:translateY(-3px)}
+.rec-banner{height:96px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;background:linear-gradient(135deg,#ffd6e7,#ffe9f2);position:relative}
+.rec-time{position:absolute;bottom:6px;right:6px;background:rgba(74,11,34,.82);color:#fff;font-size:.72rem;padding:2px 8px;border-radius:999px}
+.rec-body{padding:10px 12px 14px}
+.rec-title{font-weight:700;font-size:1rem;color:var(--burg);margin-bottom:4px}
+.rec-meta{font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.chips-sm{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--border)}
+.tag.have{background:var(--soft);color:var(--burg)}
+.tag.miss{background:var(--burg2);color:#ffe6f0;border-color:var(--burg)}
+.rec-detail{background:#fff;border:2px solid var(--burg);border-radius:22px;padding:18px;margin-bottom:18px}
+.rec-detail h2{margin:0 0 6px;color:var(--burg)}
+.pinterest-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.pin-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;cursor:pointer}
+.pin-banner{height:80px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:linear-gradient(135deg,#ffd6e7,#ffe9f2)}
 </style>
 </head>
 <body>
 <header>
   <h1><span class="star">✦</span><span id="tTitle">Kitchen Inventory</span></h1>
   <div class="acts">
-    <button class="icon-btn" id="gameBtn" title="Doodle Game">✏️</button>
+    <button class="icon-btn" id="gameBtn">✏️</button>
     <button class="btn sec" id="supportBtn">💌</button>
     <button class="btn sec hidden" id="editBtn">Edit info</button>
     <button class="lang" id="langBtn">العربية</button>
   </div>
 </header>
+
+<div class="tabs hidden" id="tabs">
+  <button class="tab on" id="tabKitchen">🥣 Kitchen</button>
+  <button class="tab" id="tabRecipes">🍽️ Recipes</button>
+</div>
+
 <main>
   <div id="obView">
     <div class="card">
@@ -106,7 +132,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 10px 3
         <button class="btn" id="nextBtn">Next →</button>
       </div>
     </div>
-    <!-- BMI / Result card stays HIDDEN until the very end -->
     <div class="card hidden" id="resCard">
       <h2 id="hRes">Your snapshot</h2>
       <div class="res">
@@ -114,6 +139,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 10px 3
         <div class="bmi"><span>BMI</span><b id="bmiNum">--</b></div>
         <div id="bmiTxt" style="font-size:.95rem"></div>
         <div id="targetNote" class="note-box hidden"></div>
+        <div id="periodNote" class="note-box hidden"></div>
         <div style="margin-top:10px"><span id="cLbl">Daily target:</span> <b id="cNum" style="color:var(--burg);font-size:1.25rem">--</b> <span id="cUnit">kcal</span></div>
         <div class="macros">
           <div class="m"><b id="mP">--g</b><small id="lP">Protein</small></div>
@@ -141,41 +167,34 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 10px 3
       <p class="hint" id="empty" style="text-align:center"></p>
     </section>
   </div>
+  <div id="recView" class="hidden">
+    <div class="card" id="recDetailWrap" style="display:none"></div>
+    <div class="card">
+      <h2 id="hRecShop">Recipes</h2>
+      <div class="rec-grid" id="recGrid"></div>
+    </div>
+  </div>
 </main>
-<footer>
-  <button class="foot-link" id="supportFoot">💌 Support the creator</button>
-</footer>
+<footer><button class="foot-link" id="supportFoot">💌 Support the creator</button></footer>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="modalHost"></div><script>
 const EMAIL="r20432143@gmail.com";
 const RAW=[
-/* FRUITS */
-["apple","Apple","تفاح","fruit","🍎"],["banana","Banana","موز","fruit","🍌"],["orange","Orange","برتقال","fruit","🍊"],["strawberry","Strawberry","فراولة","fruit","🍓"],["grapes","Grapes","عنب","fruit","🍇"],["watermelon","Watermelon","بطيخ","fruit","🍉"],["mango","Mango","مانجو","fruit","🥭"],["lemon","Lemon","ليمون","fruit","🍋"],["peach","Peach","خوخ","fruit","🍑"],["pear","Pear","كمثرى","fruit","🍐"],["pineapple","Pineapple","أناناس","fruit","🍍"],["kiwi","Kiwi","كيوي","fruit","🥝"],["cherry","Cherry","كرز","fruit","🍒"],["blueberry","Blueberry","توت أزرق","fruit","🫐"],["raspberry","Raspberry","توت العليق","fruit","🍓"],["blackberry","Blackberry","توت أسود","fruit","🫐"],["pomegranate","Pomegranate","رمان","fruit","🍎"],["fig","Fig","تين","fruit","🍈"],["dates","Dates","تمر","fruit","🌴"],["avocado","Avocado","أفوكادو","fruit","🥑"],["coconut","Coconut","جوز الهند","fruit","🥥"],["apricot","Apricot","مشمش","fruit","🍑"],["plum","Plum","برقوق","fruit","🍑"],["grapefruit","Grapefruit","جريب فروت","fruit","🍊"],["cantaloupe","Cantaloupe","شمام","fruit","🍈"],["papaya","Papaya","بابايا","fruit","🥭"],["passionfruit","Passion fruit","فاكهة العاطفة","fruit","🍈"],["lychee","Lychee","ليتشي","fruit","🍒"],["persimmon","Persimmon","كاكا","fruit","🍊"],
-/* VEGETABLES */
-["tomato","Tomato","طماطم","veg","🍅"],["potato","Potato","بطاطس","veg","🥔"],["onion","Onion","بصل","veg","🧅"],["garlic","Garlic","ثوم","veg","🧄"],["carrot","Carrot","جزر","veg","🥕"],["cucumber","Cucumber","خيار","veg","🥒"],["lettuce","Lettuce","خس","veg","🥬"],["spinach","Spinach","سبانخ","veg","🥬"],["broccoli","Broccoli","بروكلي","veg","🥦"],["bell pepper","Bell pepper","فلفل حلو","veg","🫑"],["eggplant","Eggplant","باذنجان","veg","🍆"],["zucchini","Zucchini","كوسا","veg","🥒"],["cabbage","Cabbage","ملفوف","veg","🥬"],["corn","Corn","ذرة","veg","🌽"],["peas","Peas","بازلاء","veg","🫛"],["mushroom","Mushroom","فطر","veg","🍄"],["cauliflower","Cauliflower","قرنبيط","veg","🥦"],["sweet potato","Sweet potato","بطاطا حلوة","veg","🍠"],["beetroot","Beetroot","بنجر","veg","🍠"],["radish","Radish","فجل","veg","🥕"],["celery","Celery","كرفس","veg","🥬"],["asparagus","Asparagus","هليون","veg","🥬"],["green beans","Green beans","فاصوليا خضراء","veg","🫛"],["okra","Okra","بامية","veg","🥬"],["leek","Leek","كراث","veg","🧅"],["artichoke","Artichoke","خرشوف","veg","🥬"],["pumpkin","Pumpkin","يقطين","veg","🎃"],["turnip","Turnip","لفت","veg","🥔"],["arugula","Arugula","جرجير","veg","🥬"],["kale","Kale","كالي","veg","🥬"],["watercress","Watercress","جرجير مائي","veg","🌿"],["parsley","Parsley","بقدونس","veg","🌿"],["cilantro","Cilantro","كزبرة","veg","🌿"],["mint","Mint","نعناع","veg","🌿"],["dill","Dill","شبت","veg","🌿"],["basil","Basil","ريحان","veg","🌿"],["green onion","Green onion","بصل أخضر","veg","🧅"],["jalapeno","Jalapeño","فلفل حار","veg","🌶️"],["ginger","Ginger","زنجبيل","veg","🫚"],
-/* PROTEINS */
-["chicken","Chicken","دجاج","protein","🍗"],["chicken breast","Chicken breast","صدر دجاج","protein","🍗"],["beef","Beef","لحم بقري","protein","🥩"],["lamb","Lamb","لحم غنم","protein","🍖"],["fish","Fish","سمك","protein","🐟"],["salmon","Salmon","سلمون","protein","🐟"],["tuna","Tuna","تونة","protein","🐟"],["sardines","Sardines","سردين","protein","🐟"],["shrimp","Shrimp","جمبري","protein","🦐"],["crab","Crab","سلطعون","protein","🦀"],["eggs","Eggs","بيض","protein","🥚"],["turkey","Turkey","ديك رومي","protein","🦃"],["duck","Duck","بط","protein","🦆"],["veal","Veal","لحم عجل","protein","🥩"],["liver","Liver","كبدة","protein","🥩"],["sausage","Sausage","نقانق","protein","🌭"],["tofu","Tofu","توفو","protein","🧈"],["tempeh","Tempeh","تمبيه","protein","🧈"],
-/* LEGUMES & NUTS */
-["lentils","Lentils","عدس","protein","🫘"],["chickpeas","Chickpeas","حمص","protein","🫘"],["beans","Beans","فاصوليا","protein","🫘"],["black beans","Black beans","فاصوليا سوداء","protein","🫘"],["kidney beans","Kidney beans","فاصوليا حمراء","protein","🫘"],["white beans","White beans","فاصوليا بيضاء","protein","🫘"],["fava beans","Fava beans","فول","protein","🫘"],["peanuts","Peanuts","فول سوداني","nut","🥜"],["almonds","Almonds","لوز","nut","🌰"],["walnuts","Walnuts","جوز","nut","🌰"],["cashews","Cashews","كاجو","nut","🌰"],["pistachios","Pistachios","فستق","nut","🌰"],["hazelnuts","Hazelnuts","بندق","nut","🌰"],["pecans","Pecans","بيكان","nut","🌰"],["pine nuts","Pine nuts","صنوبر","nut","🌰"],["chia seeds","Chia seeds","بذور الشيا","nut","🌱"],["flax seeds","Flax seeds","بذور الكتان","nut","🌱"],["sesame seeds","Sesame seeds","سمسم","nut","🌱"],["sunflower seeds","Sunflower seeds","بذور دوار الشمس","nut","🌻"],
-/* GRAINS */
-["rice","Rice","أرز","grain","🍚"],["brown rice","Brown rice","أرز بني","grain","🍚"],["basmati rice","Basmati rice","أرز بسمتي","grain","🍚"],["pasta","Pasta","مكرونة","grain","🍝"],["spaghetti","Spaghetti","سباغيتي","grain","🍝"],["macaroni","Macaroni","مكرونة","grain","🍝"],["bread","Bread","خبز","grain","🍞"],["whole wheat bread","Whole wheat bread","خبز أسمر","grain","🍞"],["pita bread","Pita bread","خبز بيتا","grain","🫓"],["bagel","Bagel","بيغل","grain","🥯"],["oats","Oats","شوفان","grain","🥣"],["flour","Flour","دقيق","grain","🌾"],["quinoa","Quinoa","كينوا","grain","🌾"],["couscous","Couscous","كسكس","grain","🍚"],["bulgur","Bulgur","برغل","grain","🌾"],["barley","Barley","شعير","grain","🌾"],["cornmeal","Cornmeal","دقيق الذرة","grain","🌽"],["noodles","Noodles","نودلز","grain","🍜"],["tortilla","Tortilla","تورتيلا","grain","🫓"],["crackers","Crackers","مقرمشات","grain","🍘"],
-/* DAIRY */
-["milk","Milk","حليب","dairy","🥛"],["yogurt","Yogurt","زبادي","dairy","🥛"],["greek yogurt","Greek yogurt","زبادي يوناني","dairy","🥛"],["cheese","Cheese","جبن","dairy","🧀"],["cheddar","Cheddar","شيدر","dairy","🧀"],["mozzarella","Mozzarella","موزاريلا","dairy","🧀"],["feta","Feta","فيتا","dairy","🧀"],["parmesan","Parmesan","بارميزان","dairy","🧀"],["cream cheese","Cream cheese","جبن كريمي","dairy","🧀"],["butter","Butter","زبدة","dairy","🧈"],["cream","Cream","كريمة","dairy","🥛"],["sour cream","Sour cream","كريمة حامضة","dairy","🥛"],["cottage cheese","Cottage cheese","جبن قريش","dairy","🧀"],
-/* FATS & SPICES */
-["olive oil","Olive oil","زيت زيتون","fat","🫒"],["oil","Oil","زيت","fat","🛢️"],["coconut oil","Coconut oil","زيت جوز الهند","fat","🥥"],["sesame oil","Sesame oil","زيت سمسم","fat","🛢️"],["ghee","Ghee","سمن","fat","🧈"],["tahini","Tahini","طحينة","fat","🫙"],["salt","Salt","ملح","spice","🧂"],["black pepper","Black pepper","فلفل أسود","spice","🧂"],["cumin","Cumin","كمون","spice","🧂"],["cinnamon","Cinnamon","قرفة","spice","🧂"],["paprika","Paprika","بابريكا","spice","🌶️"],["turmeric","Turmeric","كركم","spice","🧂"],["coriander","Coriander","كزبرة ناشفة","spice","🧂"],["cardamom","Cardamom","هيل","spice","🫘"],["cloves","Cloves","قرنفل","spice","🧂"],["nutmeg","Nutmeg","جوزة الطيب","spice","🧂"],["chili powder","Chili powder","شطة","spice","🌶️"],["oregano","Oregano","أوريغانو","spice","🌿"],["thyme","Thyme","زعتر","spice","🌿"],["rosemary","Rosemary","روزماري","spice","🌿"],["bay leaf","Bay leaf","ورق غار","spice","🌿"],["sumac","Sumac","سماق","spice","🧂"],["zaatar","Za'atar","زعتر","spice","🌿"],["saffron","Saffron","زعفران","spice","🌺"],["vanilla","Vanilla","فانيليا","spice","🌼"],
-/* PANTRY */
-["honey","Honey","عسل","other","🍯"],["sugar","Sugar","سكر","other","🍬"],["brown sugar","Brown sugar","سكر بني","other","🍬"],["maple syrup","Maple syrup","شراب القيقب","other","🍁"],["jam","Jam","مربى","other","🍓"],["chocolate","Chocolate","شوكولاتة","other","🍫"],["cocoa powder","Cocoa powder","كاكاو","other","🍫"],["vinegar","Vinegar","خل","other","🫙"],["soy sauce","Soy sauce","صوص صويا","other","🍶"],["tomato paste","Tomato paste","معجون طماطم","other","🥫"],["tomato sauce","Tomato sauce","صوص طماطم","other","🥫"],["canned tomatoes","Canned tomatoes","طماطم معلبة","other","🥫"],["canned tuna","Canned tuna","تونة معلبة","other","🥫"],["canned beans","Canned beans","فاصوليا معلبة","other","🥫"],["canned corn","Canned corn","ذرة معلبة","other","🥫"],["olives","Olives","زيتون","other","🫒"],["pickles","Pickles","مخلل","other","🥒"],["mustard","Mustard","خردل","other","🫙"],["mayonnaise","Mayonnaise","مايونيز","other","🫙"],["ketchup","Ketchup","كاتشب","other","🍅"],["bouillon","Bouillon cube","مكعب مرق","other","🫙"],["yeast","Yeast","خميرة","other","🍞"],["baking powder","Baking powder","بيكنج باودر","other","🥄"],["baking soda","Baking soda","صودا الخبز","other","🥄"],["water","Water","ماء","other","💧"],["coffee","Coffee","قهوة","other","☕"],["tea","Tea","شاي","other","🍵"],["rose water","Rose water","ماء ورد","other","🌹"],["orange blossom water","Orange blossom water","ماء زهر","other","🌼"]
+["apple","Apple","تفاح","fruit","🍎"],["banana","Banana","موز","fruit","🍌"],["orange","Orange","برتقال","fruit","🍊"],["strawberry","Strawberry","فراولة","fruit","🍓"],["grapes","Grapes","عنب","fruit","🍇"],["watermelon","Watermelon","بطيخ","fruit","🍉"],["mango","Mango","مانجو","fruit","🥭"],["lemon","Lemon","ليمون","fruit","🍋"],["peach","Peach","خوخ","fruit","🍑"],["pear","Pear","كمثرى","fruit","🍐"],["pineapple","Pineapple","أناناس","fruit","🍍"],["kiwi","Kiwi","كيوي","fruit","🥝"],["cherry","Cherry","كرز","fruit","🍒"],["blueberry","Blueberry","توت أزرق","fruit","🫐"],["pomegranate","Pomegranate","رمان","fruit","🍎"],["fig","Fig","تين","fruit","🍈"],["dates","Dates","تمر","fruit","🌴"],["avocado","Avocado","أفوكادو","fruit","🥑"],["coconut","Coconut","جوز الهند","fruit","🥥"],["apricot","Apricot","مشمش","fruit","🍑"],
+["tomato","Tomato","طماطم","veg","🍅"],["potato","Potato","بطاطس","veg","🥔"],["onion","Onion","بصل","veg","🧅"],["garlic","Garlic","ثوم","veg","🧄"],["carrot","Carrot","جزر","veg","🥕"],["cucumber","Cucumber","خيار","veg","🥒"],["lettuce","Lettuce","خس","veg","🥬"],["spinach","Spinach","سبانخ","veg","🥬"],["broccoli","Broccoli","بروكلي","veg","🥦"],["bell pepper","Bell pepper","فلفل حلو","veg","🫑"],["eggplant","Eggplant","باذنجان","veg","🍆"],["zucchini","Zucchini","كوسا","veg","🥒"],["cabbage","Cabbage","ملفوف","veg","🥬"],["corn","Corn","ذرة","veg","🌽"],["peas","Peas","بازلاء","veg","🫛"],["mushroom","Mushroom","فطر","veg","🍄"],["cauliflower","Cauliflower","قرنبيط","veg","🥦"],["sweet potato","Sweet potato","بطاطا حلوة","veg","🍠"],["beetroot","Beetroot","بنجر","veg","🍠"],["radish","Radish","فجل","veg","🥕"],["celery","Celery","كرفس","veg","🥬"],["asparagus","Asparagus","هليون","veg","🥬"],["green beans","Green beans","فاصوليا خضراء","veg","🫛"],["okra","Okra","بامية","veg","🥬"],["leek","Leek","كراث","veg","🧅"],["pumpkin","Pumpkin","يقطين","veg","🎃"],["arugula","Arugula","جرجير","veg","🥬"],["kale","Kale","كالي","veg","🥬"],["parsley","Parsley","بقدونس","veg","🌿"],["cilantro","Cilantro","كزبرة","veg","🌿"],["mint","Mint","نعناع","veg","🌿"],["basil","Basil","ريحان","veg","🌿"],["ginger","Ginger","زنجبيل","veg","🫚"],
+["chicken","Chicken","دجاج","protein","🍗"],["beef","Beef","لحم بقري","protein","🥩"],["lamb","Lamb","لحم غنم","protein","🍖"],["fish","Fish","سمك","protein","🐟"],["salmon","Salmon","سلمون","protein","🐟"],["tuna","Tuna","تونة","protein","🐟"],["shrimp","Shrimp","جمبري","protein","🦐"],["eggs","Eggs","بيض","protein","🥚"],["turkey","Turkey","ديك رومي","protein","🦃"],["tofu","Tofu","توفو","protein","🧈"],["lentils","Lentils","عدس","protein","🫘"],["chickpeas","Chickpeas","حمص","protein","🫘"],["beans","Beans","فاصوليا","protein","🫘"],["fava beans","Fava beans","فول","protein","🫘"],
+["peanuts","Peanuts","فول سوداني","nut","🥜"],["almonds","Almonds","لوز","nut","🌰"],["walnuts","Walnuts","جوز","nut","🌰"],["cashews","Cashews","كاجو","nut","🌰"],["pistachios","Pistachios","فستق","nut","🌰"],["chia seeds","Chia seeds","بذور الشيا","nut","🌱"],["sesame seeds","Sesame seeds","سمسم","nut","🌱"],
+["rice","Rice","أرز","grain","🍚"],["pasta","Pasta","مكرونة","grain","🍝"],["bread","Bread","خبز","grain","🍞"],["pita bread","Pita bread","خبز بيتا","grain","🫓"],["oats","Oats","شوفان","grain","🥣"],["flour","Flour","دقيق","grain","🌾"],["quinoa","Quinoa","كينوا","grain","🌾"],["couscous","Couscous","كسكس","grain","🍚"],["bulgur","Bulgur","برغل","grain","🌾"],["noodles","Noodles","نودلز","grain","🍜"],
+["milk","Milk","حليب","dairy","🥛"],["yogurt","Yogurt","زبادي","dairy","🥛"],["cheese","Cheese","جبن","dairy","🧀"],["feta","Feta","فيتا","dairy","🧀"],["mozzarella","Mozzarella","موزاريلا","dairy","🧀"],["butter","Butter","زبدة","dairy","🧈"],["cream","Cream","كريمة","dairy","🥛"],
+["olive oil","Olive oil","زيت زيتون","fat","🫒"],["oil","Oil","زيت","fat","🛢️"],["tahini","Tahini","طحينة","fat","🫙"],
+["salt","Salt","ملح","spice","🧂"],["black pepper","Black pepper","فلفل أسود","spice","🧂"],["cumin","Cumin","كمون","spice","🧂"],["cinnamon","Cinnamon","قرفة","spice","🧂"],["paprika","Paprika","بابريكا","spice","🌶️"],["turmeric","Turmeric","كركم","spice","🧂"],["sumac","Sumac","سماق","spice","🧂"],["zaatar","Za'atar","زعتر","spice","🌿"],
+["honey","Honey","عسل","other","🍯"],["sugar","Sugar","سكر","other","🍬"],["tomato paste","Tomato paste","معجون طماطم","other","🥫"],["olives","Olives","زيتون","other","🫒"],["water","Water","ماء","other","💧"]
 ];
-// Auto-expand to 1000+ foods by generating common variations (raw, cooked, grilled, roasted, boiled, fried, dried, canned, fresh, organic)
 const BASE=RAW.map(a=>({id:a[0].toLowerCase(),en:a[1],ar:a[2],cat:a[3],emoji:a[4]}));
-const VARIATIONS=["fresh","raw","cooked","grilled","roasted","boiled","steamed","fried","baked","dried","canned","frozen","organic","low-fat","whole","sliced","diced","minced","ground","powder"];
-const VAR_AR=["طازج","نيء","مطبوخ","مشوي","محمر","مسلوق","مبخر","مقلي","مخبوز","مجفف","معلب","مجمد","عضوي","قليل الدسم","كامل","مقطع","مفروم","مطحون","بودرة"];
+const V_EN=["fresh","raw","cooked","grilled","roasted","boiled","steamed","fried","baked","dried","canned","frozen","organic","low-fat","whole","sliced","diced","minced","ground","powder","creamy","crispy","spicy","sweet","salted","smoked","mashed","pureed","chopped","ripe"];
+const V_AR=["طازج","نيء","مطبوخ","مشوي","محمر","مسلوق","مبخر","مقلي","مخبوز","مجفف","معلب","مجمد","عضوي","قليل الدسم","كامل","مقطع","مفروم","مطحون","بودرة","كريمي","مقرمش","حار","حلو","مملح","مدخن","مهروس","بيوريه","مفروم ناعم","ناضج"];
 const ING=[...BASE];
-BASE.forEach(b=>{
-  for(let i=0;i<Math.min(15,VARIATIONS.length);i++){
-    ING.push({id:b.id+"_"+i,en:b.en+" ("+VARIATIONS[i]+")",ar:b.ar+" ("+VAR_AR[i]+")",cat:b.cat,emoji:b.emoji});
-  }
-});
+BASE.forEach(b=>{for(let i=0;i<V_EN.length;i++){ING.push({id:b.id+"_"+i,en:b.en+" ("+V_EN[i]+")",ar:b.ar+" ("+V_AR[i]+")",cat:b.cat,emoji:b.emoji});}});
 const CATS={fruit:["Fruit","فاكهة"],veg:["Vegetable","خضار"],protein:["Protein","بروتين"],grain:["Grain","حبوب"],dairy:["Dairy","ألبان"],fat:["Fat","دهون"],nut:["Nut/Seed","مكسرات"],spice:["Spice","توابل"],other:["Other","أخرى"]};
 const GOALS=[["lose","Lose weight","إنقاص الوزن"],["maintain","Maintain weight","الحفاظ على الوزن"],["gain","Gain weight","زيادة الوزن"],["muscle","Build muscle","بناء العضلات"],["healthy","Healthy habits","عادات صحية"]];
 const ACTS=[["sedentary","Mostly sitting","جلوس غالباً",1.2],["light","Light activity","نشاط خفيف",1.375],["moderate","Moderate activity","نشاط متوسط",1.55],["active","Very active","نشاط عالي",1.725]];
@@ -188,137 +207,123 @@ const REL=[["love","I enjoy food","أستمتع بالطعام"],["stress","I ea
 const EMOJIS=["🍎","🍌","🥕","🍅","🍗","🥩","🐟","🥚","🍚","🍝","🍞","🥛","🧀","🥦","🥬","🍇","🍓","🥑","🍋","🍊","🥔","🧅","🧄","🫑","🍄","🌽","🥒","🍆","🥜","🌰","🫘","🍯","🍫","🥫","🫒","🌿","🧂","🍒","🥝","🍈"];
 const COLORS=["#ffe3ee","#ffd0e2","#fff0f6","#f7d4e1","#e8ecf1","#d9f2e6","#fff3cd","#e6e0ff","#d9e8ff","#ffe0cc"];
 const PENCOLORS=["#6e1434","#e14b88","#2f7d4f","#2563eb","#ea580c","#111111"];
-const TXT={en:{title:"Kitchen Inventory",lang:"العربية",sT:"This is a safe space.",sB:"No one sees your numbers but you. No need to lie — accurate answers give accurate calories and recipes.",hRes:"Your snapshot",bmiLbl:"Your BMI is",cLbl:"Daily target:",cUnit:"kcal",lP:"Protein",lC:"Carbs",lF:"Fat",note:"Estimates based on Mifflin-St Jeor. Not medical advice.",go:"Go to my kitchen →",edit:"Edit info",hAdd:"Add an ingredient you have",hSrv:"Cooking for",hInv:"What's at home",people:"people",empty:"Drop foods in the bowl above!",photo:"Change photo",noMatch:"No matches.",add:"Add",target:"Daily target:"},ar:{title:"مخزون المطبخ",lang:"English",sT:"هذه مساحة آمنة.",sB:"لا أحد يرى أرقامك غيرك. لا داعي للكذب — الإجابات الدقيقة تعطيك سعرات ووصفات مناسبة.",hRes:"ملخصك",bmiLbl:"مؤشر كتلة جسمك",cLbl:"الهدف اليومي:",cUnit:"سعرة",lP:"بروتين",lC:"كربوهيدرات",lF:"دهون",note:"تقديرات بناءً على معادلة ميفلين-سانت جور. ليست نصيحة طبية.",go:"اذهب إلى مطبخي →",edit:"تعديل المعلومات",hAdd:"أضف مكوّناً",hSrv:"الطبخ لـ",hInv:"المتوفر في المنزل",people:"أشخاص",empty:"أسقط الأطعمة في الوعاء أعلاه!",photo:"تغيير الصورة",noMatch:"لا نتائج.",add:"إضافة",target:"الهدف اليومي:"}};
+const RECIPES=[
+{id:"r1",en:"Tomato & Egg Scramble",ar:"بيض بالطماطم",cat:"breakfast",time:10,kcal:280,emoji:"🍳",ing:["eggs","tomato","olive oil","salt"],diet:["vegetarian","glutenfree","halal"]},
+{id:"r2",en:"Garlic Butter Pasta",ar:"مكرونة بالثوم والزبدة",cat:"dinner",time:15,kcal:480,emoji:"🍝",ing:["pasta","garlic","butter","cheese"],diet:["vegetarian","halal"]},
+{id:"r3",en:"Lentil Soup",ar:"شوربة عدس",cat:"soup",time:30,kcal:260,emoji:"🥣",ing:["lentils","onion","carrot","cumin","olive oil"],diet:["vegan","vegetarian","glutenfree","halal"]},
+{id:"r4",en:"Chicken & Rice Bowl",ar:"طبق دجاج وأرز",cat:"dinner",time:35,kcal:520,emoji:"🍗",ing:["chicken","rice","onion","olive oil","salt"],diet:["glutenfree","halal"]},
+{id:"r5",en:"Greek Yogurt Parfait",ar:"بارفيه زبادي يوناني",cat:"breakfast",time:5,kcal:220,emoji:"🥛",ing:["yogurt","strawberry","honey","oats"],diet:["vegetarian","glutenfree","halal"]},
+{id:"r6",en:"Avocado Toast",ar:"توست أفوكادو",cat:"breakfast",time:8,kcal:310,emoji:"🥑",ing:["bread","avocado","lemon","salt"],diet:["vegan","vegetarian","halal"]},
+{id:"r7",en:"Grilled Salmon & Veggies",ar:"سلمون مشوي مع خضار",cat:"dinner",time:25,kcal:430,emoji:"🐟",ing:["salmon","broccoli","lemon","olive oil"],diet:["pescatarian","glutenfree","dairyfree","halal"]},
+{id:"r8",en:"Chickpea Salad",ar:"سلطة حمص",cat:"salad",time:12,kcal:300,emoji:"🥗",ing:["chickpeas","cucumber","tomato","olive oil","lemon"],diet:["vegan","vegetarian","glutenfree","halal"]},
+{id:"r9",en:"Oatmeal with Banana",ar:"شوفان بالموز",cat:"breakfast",time:8,kcal:290,emoji:"🥣",ing:["oats","milk","banana","cinnamon"],diet:["vegetarian","halal"]},
+{id:"r10",en:"Beef & Potato Stew",ar:"يخنة لحم وبطاطس",cat:"dinner",time:50,kcal:580,emoji:"🍖",ing:["beef","potato","carrot","onion","tomato paste"],diet:["glutenfree","dairyfree","halal"]},
+{id:"r11",en:"Falafel Plate",ar:"طبق فلافل",cat:"lunch",time:25,kcal:410,emoji:"🧆",ing:["chickpeas","parsley","garlic","cumin","tahini"],diet:["vegan","vegetarian","halal"]},
+{id:"r12",en:"Tuna Sandwich",ar:"ساندويتش تونة",cat:"lunch",time:7,kcal:350,emoji:"🥪",ing:["bread","tuna","mayonnaise","lettuce"],diet:["pescatarian","halal"]},
+{id:"r13",en:"Spinach & Cheese Pie",ar:"فطيرة سبانخ وجبن",cat:"lunch",time:40,kcal:390,emoji:"🥧",ing:["flour","spinach","feta","olive oil"],diet:["vegetarian","halal"]},
+{id:"r14",en:"Tofu Stir Fry",ar:"توفو مقلي مع خضار",cat:"dinner",time:18,kcal:340,emoji:"🥦",ing:["tofu","broccoli","bell pepper","garlic"],diet:["vegan","vegetarian","dairyfree"]},
+{id:"r15",en:"Rice Pudding",ar:"أرز بالحليب",cat:"dessert",time:30,kcal:280,emoji:"🍮",ing:["rice","milk","sugar","cinnamon"],diet:["vegetarian","glutenfree","halal"]},
+{id:"r16",en:"Shakshuka",ar:"شكشوكة",cat:"breakfast",time:20,kcal:310,emoji:"🍳",ing:["eggs","tomato","bell pepper","onion","paprika"],diet:["vegetarian","glutenfree","halal"]},
+{id:"r17",en:"Hummus & Pita",ar:"حمص مع خبز",cat:"snack",time:10,kcal:320,emoji:"🫓",ing:["chickpeas","tahini","lemon","garlic","pita bread"],diet:["vegan","vegetarian","halal"]},
+{id:"r18",en:"Baked Sweet Potato",ar:"بطاطا حلوة مشوية",cat:"side",time:35,kcal:210,emoji:"🍠",ing:["sweet potato","olive oil","salt"],diet:["vegan","vegetarian","glutenfree","halal"]},
+{id:"r19",en:"Berry Smoothie",ar:"سموذي التوت",cat:"drink",time:5,kcal:180,emoji:"🍓",ing:["strawberry","banana","milk","yogurt"],diet:["vegetarian","glutenfree","halal"]},
+{id:"r20",en:"Roasted Chicken & Veg",ar:"دجاج محمر مع خضار",cat:"dinner",time:45,kcal:490,emoji:"🍗",ing:["chicken","potato","carrot","olive oil"],diet:["glutenfree","halal"]},
+{id:"r21",en:"Mujadara",ar:"مجدرة",cat:"dinner",time:35,kcal:420,emoji:"🍚",ing:["lentils","rice","onion","olive oil","cumin"],diet:["vegan","vegetarian","glutenfree","halal"]},
+{id:"r22",en:"Stuffed Zucchini",ar:"كوسا محشي",cat:"dinner",time:40,kcal:330,emoji:"🥒",ing:["zucchini","rice","tomato","onion","olive oil"],diet:["vegan","vegetarian","glutenfree","halal"]},
+{id:"r23",en:"Cheese Omelette",ar:"أومليت جبن",cat:"breakfast",time:10,kcal:290,emoji:"🧀",ing:["eggs","cheese","butter","salt"],diet:["vegetarian","glutenfree","halal"]},
+{id:"r24",en:"Mushroom Rice",ar:"أرز بالفطر",cat:"dinner",time:35,kcal:450,emoji:"🍄",ing:["rice","mushroom","onion","butter","cheese"],diet:["vegetarian","glutenfree","halal"]},
+{id:"r25",en:"Fruit Salad",ar:"سلطة فواكه",cat:"snack",time:5,kcal:160,emoji:"🍉",ing:["apple","banana","orange","strawberry"],diet:["vegan","vegetarian","glutenfree","dairyfree","halal"]},
+{id:"r26",en:"Grilled Fish & Rice",ar:"سمك مشوي مع أرز",cat:"dinner",time:30,kcal:460,emoji:"🐟",ing:["fish","rice","lemon","olive oil"],diet:["pescatarian","glutenfree","dairyfree","halal"]},
+{id:"r27",en:"Carrot Soup",ar:"شوربة جزر",cat:"soup",time:25,kcal:190,emoji:"🥕",ing:["carrot","onion","potato","olive oil","cream"],diet:["vegetarian","glutenfree","halal"]},
+{id:"r28",en:"Peanut Noodles",ar:"نودلز بالفول السوداني",cat:"dinner",time:15,kcal:470,emoji:"🍜",ing:["noodles","peanuts","garlic"],diet:["vegan","vegetarian","dairyfree"]},
+{id:"r29",en:"Eggplant Stew",ar:"يخنة باذنجان",cat:"dinner",time:50,kcal:480,emoji:"🍆",ing:["eggplant","tomato","onion","olive oil","lamb"],diet:["glutenfree","halal"]},
+{id:"r30",en:"Apple Cinnamon Oats",ar:"شوفان تفاح وقرفة",cat:"breakfast",time:8,kcal:300,emoji:"🍎",ing:["oats","apple","cinnamon","milk"],diet:["vegetarian","halal"]}
+];
+const TXT={en:{title:"Kitchen Inventory",lang:"العربية",sT:"This is a safe space.",sB:"No one sees your numbers but you. No need to lie — accurate answers give accurate calories and recipes.",hRes:"Your snapshot",bmiLbl:"Your BMI is",cLbl:"Daily target:",cUnit:"kcal",lP:"Protein",lC:"Carbs",lF:"Fat",note:"Estimates based on Mifflin-St Jeor. Not medical advice.",go:"Go to my kitchen →",edit:"Edit info",hAdd:"Add an ingredient you have",hSrv:"Cooking for",hInv:"What's at home",people:"people",empty:"Drop foods in the bowl above!",photo:"Change photo",noMatch:"No matches.",add:"Add",target:"Daily target:",hRecShop:"Recipes Shop",tabK:"🥣 Kitchen",tabR:"🍽️ Recipes"},ar:{title:"مخزون المطبخ",lang:"English",sT:"هذه مساحة آمنة.",sB:"لا أحد يرى أرقامك غيرك. لا داعي للكذب — الإجابات الدقيقة تعطيك سعرات ووصفات مناسبة.",hRes:"ملخصك",bmiLbl:"مؤشر كتلة جسمك",cLbl:"الهدف اليومي:",cUnit:"سعرة",lP:"بروتين",lC:"كربوهيدرات",lF:"دهون",note:"تقديرات بناءً على معادلة ميفلين-سانت جور. ليست نصيحة طبية.",go:"اذهب إلى مطبخي →",edit:"تعديل المعلومات",hAdd:"أضف مكوّناً",hSrv:"الطبخ لـ",hInv:"المتوفر في المنزل",people:"أشخاص",empty:"أسقط الأطعمة في الوعاء أعلاه!",photo:"تغيير الصورة",noMatch:"لا نتائج.",add:"إضافة",target:"الهدف اليومي:",hRecShop:"متجر الوصفات",tabK:"🥣 المطبخ",tabR:"🍽️ الوصفات"}};
 let lang=localStorage.getItem("lang")||"en";
 let inv=JSON.parse(localStorage.getItem("inv")||"[]");
 let srv=+(localStorage.getItem("srv")||1);
 let prof=JSON.parse(localStorage.getItem("prof")||"null");
-let pend=null,step=0,dropped=null,resShown=false;
-let draft={age:"",sex:"female",h:"",w:"",tw:"",goal:"maintain",act:"light",diet:["omnivore"],time:"medium",meals:"3",snacks:"some",water:"mid",rel:"love",allergy:""};
+let pend=null,step=0,dropped=null,currentTab="kitchen",activeRecipe=null;
+let draft={age:"",sex:"female",h:"",w:"",tw:"",goal:["maintain"],act:"light",diet:["omnivore"],time:"medium",meals:"3",snacks:"some",water:"mid",rel:"love",allergy:"",cycleLen:"28",lastPeriod:""};
 const $=id=>document.getElementById(id);
 const t=k=>TXT[lang][k];
 const nm=i=>lang==="ar"?i.ar:i.en;
 const ct=c=>CATS[c][lang==="ar"?1:0];
-function save(){localStorage.setItem("lang",lang);localStorage.setItem("inv",JSON.stringify(inv));localStorage.setItem("srv",srv);if(prof)localStorage.setItem("prof",JSON.stringify(prof));}<script>
+function save(){localStorage.setItem("lang",lang);localStorage.setItem("inv",JSON.stringify(inv));localStorage.setItem("srv",srv);if(prof)localStorage.setItem("prof",JSON.stringify(prof));}
 function stepsList(){return[
-{id:"age",title:lang==="ar"?"كم عمرك؟":"How old are you?",sub:lang==="ar"?"العمر يساعدنا نحسب طاقتك.":"Age helps us estimate energy.",type:"num",ph:"25"},
-{id:"sex",title:lang==="ar"?"الجنس البيولوجي":"Biological sex",sub:lang==="ar"?"لمعادلة السعرات فقط.":"For the calorie formula only.",type:"sel",opts:[["female","Female","أنثى"],["male","Male","ذكر"]]},
+{id:"age",title:lang==="ar"?"كم عمرك؟":"How old are you?",sub:"",type:"num",ph:"25"},
+{id:"sex",title:lang==="ar"?"الجنس البيولوجي":"Biological sex",sub:"",type:"sel",opts:[["female","Female","أنثى"],["male","Male","ذكر"]]},
 {id:"h",title:lang==="ar"?"طولك؟ (سم)":"Height? (cm)",sub:"e.g. 165",type:"num",ph:"165"},
 {id:"w",title:lang==="ar"?"وزنك الحالي؟ (كجم)":"Current weight? (kg)",sub:"e.g. 60",type:"num",ph:"60"},
-{id:"tw",title:lang==="ar"?"وزنك المستهدف؟ (كجم)":"Target weight? (kg)",sub:lang==="ar"?"سنعطيك ملاحظة لطيفة.":"We'll give a gentle note.",type:"num",ph:"60"},
-{id:"goal",title:lang==="ar"?"هدفك؟":"Your goal?",sub:"",type:"chips",arr:GOALS,multi:false},
+{id:"tw",title:lang==="ar"?"وزنك المستهدف؟ (كجم)":"Target weight? (kg)",sub:"",type:"num",ph:"60"},
+{id:"goal",title:lang==="ar"?"أهدافك؟ (يمكن اختيار أكثر من هدف)":"Your goals? (choose multiple)",sub:lang==="ar"?"يمكنك اختيار عدة أهداف.":"You can pick multiple.",type:"chips",arr:GOALS,multi:true},
 {id:"act",title:lang==="ar"?"كم تتحرك؟":"How active are you?",sub:"",type:"chips",arr:ACTS,multi:false},
-{id:"diet",title:lang==="ar"?"تفضيلات الطعام (اختر أكثر من واحد)":"Diet preferences (choose multiple)",sub:lang==="ar"?"يمكنك اختيار عدة أنواع.":"You can pick more than one.",type:"chips",arr:DIETS,multi:true},
+{id:"diet",title:lang==="ar"?"تفضيلات الطعام":"Diet preferences",sub:lang==="ar"?"اختر ما يناسبك (أكثر من واحد).":"Pick any (multiple).",type:"chips",arr:DIETS,multi:true},
 {id:"time",title:lang==="ar"?"وقت الطبخ":"Cooking time",sub:"",type:"chips",arr:TIMES,multi:false},
 {id:"meals",title:lang==="ar"?"كم وجبة في اليوم؟":"Meals per day?",sub:"",type:"chips",arr:MEALS,multi:false},
 {id:"snacks",title:lang==="ar"?"هل تأكل وجبات خفيفة؟":"Do you snack?",sub:"",type:"chips",arr:SNACKS,multi:false},
 {id:"water",title:lang==="ar"?"كم ماء تشرب؟":"How much water?",sub:"",type:"chips",arr:WATERS,multi:false},
-{id:"rel",title:lang==="ar"?"علاقتك بالطعام؟":"Relationship with food?",sub:lang==="ar"?"بصدق — بدون حكم.":"Honestly — no judgment.",type:"chips",arr:REL,multi:false},
-{id:"allergy",title:lang==="ar"?"حساسية أو أطعمة تتجنبها؟":"Allergies or foods to avoid?",sub:lang==="ar"?"اتركه فارغاً إن لم يوجد.":"Leave blank if none.",type:"text",ph:lang==="ar"?"مثلاً: مكسرات":"e.g. nuts"}];}
+{id:"rel",title:lang==="ar"?"علاقتك بالطعام؟":"Relationship with food?",sub:"",type:"chips",arr:REL,multi:false},
+{id:"cycleLen",title:lang==="ar"?"طول الدورة الشهرية (أيام)":"Cycle length (days)",sub:"",type:"num",ph:"28"},
+{id:"lastPeriod",title:lang==="ar"?"أول يوم لآخر دورة (YYYY-MM-DD)":"First day of last period (YYYY-MM-DD)",sub:"",type:"text",ph:"2026-12-01"},
+{id:"allergy",title:lang==="ar"?"حساسية أو أطعمة تتجنبها؟":"Allergies or foods to avoid?",sub:"",type:"text",ph:"e.g. nuts"}];}
 function renderOb(){
 document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 $("tTitle").textContent=t("title");$("langBtn").textContent=t("lang");$("sT").textContent=t("sT");$("sB").textContent=t("sB");$("editBtn").textContent=t("edit");
-$("resCard").classList.add("hidden"); // keep BMI hidden until end
+$("resCard").classList.add("hidden");
 let S=stepsList();if(step>=S.length)step=S.length-1;
 $("dots").innerHTML="";S.forEach((_,i)=>{let d=document.createElement("div");d.className="dot"+(i===step?" on":"");$("dots").appendChild(d);});
 $("stepLbl").textContent=(step+1)+" / "+S.length;$("prevBtn").style.visibility=step===0?"hidden":"visible";
 $("nextBtn").textContent=step===S.length-1?(lang==="ar"?"اعرض ملخصي →":"See my snapshot →"):(lang==="ar"?"التالي →":"Next →");
 let q=S[step],b=$("fcBody");b.innerHTML="";
 let h=document.createElement("h3");h.textContent=q.title;let s=document.createElement("div");s.className="sub";s.textContent=q.sub;b.append(h,s);
-if(q.type==="num"||q.type==="text"){let inp=document.createElement("input");inp.type=q.type==="num"?"number":"text";inp.placeholder=q.ph||"";inp.value=draft[q.id]||"";inp.oninput=e=>{draft[q.id]=e.target.value;if(q.id==="tw")renderOb();};b.appendChild(inp);
-if(q.id==="tw"&&draft.tw&&draft.w){let diff=Math.abs(+draft.tw-+draft.w);let n=document.createElement("div");n.className="note-box";n.textContent=diff<3?(lang==="ar"?"فرق بسيط جداً — هدف لطيف وواقعي!":"Very small change — gentle and realistic!"):diff>15?(lang==="ar"?"فرق كبير — قسّمه لمراحل صغيرة.":"Big difference — split into small steps."):(lang==="ar"?"فرق جيد — التغيير التدريجي أفضل.":"Nice difference — steady changes work best.");b.appendChild(n);}}
+if(q.type==="num"||q.type==="text"){let inp=document.createElement("input");inp.type=q.type==="num"?"number":"text";inp.placeholder=q.ph||"";inp.value=(q.id==="goal"?draft.goal[0]:draft[q.id])||"";inp.oninput=e=>{if(q.id==="goal")draft.goal=[e.target.value];else draft[q.id]=e.target.value;if(q.id==="tw")renderOb();};b.appendChild(inp);
+if(q.id==="tw"&&draft.tw&&draft.w){let diff=Math.abs(+draft.tw-+draft.w);let n=document.createElement("div");n.className="note-box";n.textContent=diff<3?(lang==="ar"?"فرق بسيط جداً — هدف لطيف!":"Very small change — gentle!"):diff>15?(lang==="ar"?"فرق كبير — قسّمه لمراحل.":"Big difference — split into steps."):(lang==="ar"?"فرق جيد — تغيير تدريجي.":"Nice difference — steady changes.");b.appendChild(n);}}
 if(q.type==="sel"){let sel=document.createElement("select");q.opts.forEach(o=>{let op=document.createElement("option");op.value=o[0];op.textContent=lang==="ar"?o[2]:o[1];sel.appendChild(op);});sel.value=draft[q.id];sel.onchange=e=>draft[q.id]=e.target.value;b.appendChild(sel);}
 if(q.type==="chips"){let box=document.createElement("div");box.className="chips";q.arr.forEach(x=>{let id=x[0];let on=q.multi?draft[q.id].includes(id):draft[q.id]===id;let bt=document.createElement("button");bt.className="chip"+(on?" on":"");bt.textContent=lang==="ar"?x[2]:x[1];bt.onclick=()=>{if(q.multi){if(id==="omnivore")draft[q.id]=["omnivore"];else{draft[q.id]=draft[q.id].filter(z=>z!=="omnivore");draft[q.id].includes(id)?draft[q.id]=draft[q.id].filter(z=>z!==id):draft[q.id].push(id);}}else draft[q.id]=id;renderOb();};box.appendChild(bt);});b.appendChild(box);}
 }
 function calc(){
 let age=+draft.age,sex=draft.sex,h=+draft.h,w=+draft.w,tw=+draft.tw||w;
-if(!age||!h||!w||!tw){alert(lang==="ar"?"أكمل العمر والطول والوزن والوزن المستهدف":"Finish age, height, weight, target weight.");return;}
+if(!age||!h||!w||!tw){alert(lang==="ar"?"أكمل الحقول":"Finish fields.");return;}
+let minSafe=18.5*Math.pow(h/100,2),safeTarget=tw,safeNote="";
+if(tw<minSafe){safeTarget=minSafe;safeNote=lang==="ar"?"الوزن أقل من الحد الصحي — حسبنا على الحد الآمن.":"Target below healthy range — safe min used.";}
+let diff=w-safeTarget,bmr=sex==="male"?(10*w+6.25*h-5*age+5):(10*w+6.25*h-5*age-161);
+let act=(ACTS.find(a=>a[0]===draft.act)||ACTS[1])[3],maintenance=Math.round(bmr*act);
+let hasLose=draft.goal.includes("lose"),hasGain=draft.goal.includes("gain"),hasMuscle=draft.goal.includes("muscle");
+let dailyAdj=0,pace=0;
+if(hasLose&&diff>0){dailyAdj-=450;pace=0.5;}
+if((hasGain||hasMuscle)&&diff<0){dailyAdj+=300;pace=0.25;}
+let c=maintenance+dailyAdj,floor=sex==="male"?1500:1200;if(c<floor)c=floor;c=Math.round(c/10)*10;
+let weeks=pace>0?Math.ceil(Math.abs(diff)/pace):0;
+let p=Math.round(w*(hasMuscle?2.0:hasLose?1.8:1.4)),f=Math.round(c*0.27/9),cb=Math.max(50,Math.round((c-p*4-f*9)/4));
 let bmi=+(w/Math.pow(h/100,2)).toFixed(1);
-let bmr=sex==="male"?(10*w+6.25*h-5*age+5):(10*w+6.25*h-5*age-161);
-let act=(ACTS.find(a=>a[0]===draft.act)||ACTS[1])[3];
-let c=Math.round(bmr*act);
-if(draft.goal==="lose")c=Math.round(c*0.82);
-else if(draft.goal==="gain")c=Math.round(c*1.15);
-else if(draft.goal==="muscle")c=Math.round(c*1.10);
-c=Math.max(1200,Math.round(c/10)*10);
-let p=Math.round(w*(draft.goal==="muscle"?2.0:draft.goal==="lose"?1.8:1.4));
-let f=Math.round(c*0.27/9);
-let cb=Math.max(50,Math.round((c-p*4-f*9)/4));
-prof={...draft,age,sex,h,w,tw,bmi,c,p,cb,f};save();
+let periodText="";
+if(sex==="female"&&draft.lastPeriod&&+draft.cycleLen>15){
+ let last=new Date(draft.lastPeriod);
+ if(!isNaN(last.getTime())){
+  let cyc=+draft.cycleLen,next=new Date(last.getTime()+cyc*86400000),today=new Date();
+  while(next<today)next=new Date(next.getTime()+cyc*86400000);
+  let daysUntil=Math.ceil((next-today)/86400000),daysSince=Math.floor((today-last)/86400000)%cyc;
+  let phase=daysSince<5?(lang==="ar"?"دورة":"Period"):daysSince<cyc-14?(lang==="ar"?"طور الجريب فروت":"Follicular phase"):(lang==="ar"?"طور الجسم الأصفر":"Luteal phase");
+  periodText=lang==="ar"?`الدورة القادمة المتوقعة بعد ${daysUntil} يوم (${next.toISOString().slice(0,10)}). المرحلة: ${phase}.`:`Next period in ${daysUntil} days (${next.toISOString().slice(0,10)}). Phase: ${phase}.`;
+  if(daysSince>=cyc-14)c+=100;
+ }
+}
+prof={...draft,age,sex,h,w,tw:Math.round(safeTarget*10)/10,bmi,c,p,cb,f,weeks,safeNote,periodText};save();
 $("resCard").classList.remove("hidden");
 $("hRes").textContent=t("hRes");$("bmiLbl").textContent=t("bmiLbl");$("bmiNum").textContent=bmi;
-$("bmiTxt").textContent=bmi<18.5?(lang==="ar"?"نقص وزن — سنركز على التغذية.":"Underweight — let's nourish."):bmi<25?(lang==="ar"?"نطاق صحي — توازن جميل.":"Healthy range — nice balance."):bmi<30?(lang==="ar"?"زيادة طفيفة — خطوات صغيرة.":"Slightly above — small steps."):(lang==="ar"?"نطاق مرتفع — بلطف وواقعية.":"Higher range — gentle and realistic.");
-let tn=$("targetNote"),diff=Math.abs(tw-w);
-if(draft.goal==="muscle"){tn.textContent=lang==="ar"?"لبناء العضلات: بروتين أعلى + تمارين مقاومة.":"For muscle: higher protein + strength training.";tn.classList.remove("hidden");}
-else if(diff<3){tn.textContent=lang==="ar"?"الفرق بسيط جداً — هدف لطيف.":"Very small difference — gentle target.";tn.classList.remove("hidden");}
-else if(diff>15){tn.textContent=lang==="ar"?"الفرق كبير — قسّمه لمراحل صغيرة.":"Big difference — split into smaller milestones.";tn.classList.remove("hidden");}
-else tn.classList.add("hidden");
-$("cLbl").textContent=t("cLbl");$("cNum").textContent=c;$("cUnit").textContent=t("cUnit");$("mP").textContent=p+"g";$("mC").textContent=cb+"g";$("mF").textContent=f+"g";$("lP").textContent=t("lP");$("lC").textContent=t("lC");$("lF").textContent=t("lF");$("note").textContent=t("note");$("goKitchen").textContent=t("go");
+$("bmiTxt").textContent=bmi<18.5?"Underweight — let's nourish.":bmi<25?"Healthy range — nice balance.":bmi<30?"Slightly above — small steps.":"Higher range — gentle and realistic.";
+let tn=$("targetNote"),notes=[];
+if(safeNote)notes.push(safeNote);
+if(hasMuscle)notes.push(lang==="ar"?"لبناء العضلات: بروتين أعلى + تمارين مقاومة.":"For muscle: higher protein + strength training.");
+if(weeks>0)notes.push(lang==="ar"?`حوالي ${weeks} أسبوعاً بوتيرة آمنة.`:`About ${weeks} weeks at a safe pace.`);
+tn.textContent=notes.join(" ");tn.classList.toggle("hidden",!notes.length);
+let pn=$("periodNote");if(periodText){pn.textContent=periodText;pn.classList.remove("hidden");}else pn.classList.add("hidden");
+$("cLbl").textContent=t("cLbl");$("cNum").textContent=c;$("cUnit").textContent=t("cUnit");
+$("mP").textContent=p+"g";$("mC").textContent=cb+"g";$("mF").textContent=f+"g";
+$("lP").textContent=t("lP");$("lC").textContent=t("lC");$("lF").textContent=t("lF");$("note").textContent=t("note");$("goKitchen").textContent=t("go");
 $("resCard").scrollIntoView({behavior:"smooth"});
-}
-function openSupport(){
-let host=$("modalHost");
-host.innerHTML=`<div class="modal-back" id="mb"><div class="modal"><h3>💌 ${lang==="ar"?"ادعم المبدعة":"Support the creator"}</h3>
-<div class="letter">
-<p>${lang==="ar"?"مرحباً، أنا صانعة هذا الموقع. هل يمكنك دعمي من فضلك؟ ليس لدي حساب بنكي، لكنني سأستفيد حقاً من أي اشتراك أو أي مساعدة أخرى. يمكنك التواصل معي على هذا البريد لإصلاح الأخطاء أو إذا أردت المساعدة في إضافة لغات جديدة.":"Hi, I'm the creator. Can you please support me? I don't have a bank account, but I would really use a subscription or something else. You can contact me at this email to fix bugs or if you want to help add more languages."}</p>
-<p style="font-weight:600">${EMAIL}</p>
-</div>
-<div class="row"><a class="btn" href="mailto:${EMAIL}?subject=Supporting%20Kitchen%20Inventory">${lang==="ar"?"راسلني":"Email me"}</a><button class="btn sec" id="mClose">${lang==="ar"?"إغلاق":"Close"}</button></div>
-<p class="hint">${lang==="ar"?"ملاحظة: بياناتك محفوظة في متصفحك فقط. إذا أردت حماية بياناتك من الحذف، احتفظ بنسخة احتياطية.":"Note: your data is stored in your browser only. To protect it from being cleared, keep a backup."}</p>
-</div></div>`;
-$("mb").onclick=e=>{if(e.target.id==="mb")host.innerHTML="";};
-$("mClose").onclick=()=>host.innerHTML="";
-}<script>
-function openGame(){
-let target=ING[Math.floor(Math.random()*ING.length)];
-let host=$("modalHost");
-host.innerHTML=`<div class="modal-back" id="mb"><div class="modal">
-<h3>${lang==="ar"?"ارسم:":"Draw:"} ${nm(target)}</h3>
-<div class="hint">${lang==="ar"?"ستظهر كلمة طعام. لديك 20 ثانية لرسمها. اختر لوناً وارسم!":"A food name will appear. You have 20 seconds to draw it. Pick a color and draw!"}</div>
-<div class="pen-row">${PENCOLORS.map((c,i)=>`<div class="pen-dot${i===0?" sel":""}" style="background:${c}" data-c="${c}"></div>`).join("")}</div>
-<canvas id="gc" width="360" height="220"></canvas>
-<div class="row" style="margin-top:10px"><button class="btn" id="gDone">${lang==="ar"?"فهمت! ابدأ":"Got it! Start"}</button><button class="btn sec" id="gClose">${lang==="ar"?"إغلاق":"Close"}</button></div>
-<div id="gStage"></div></div></div>`;
-let cv=$("gc"),cx=cv.getContext("2d");cx.lineWidth=6;cx.lineCap="round";cx.strokeStyle=PENCOLORS[0];
-let drawing=false,col=PENCOLORS[0],timer=null,timeLeft=20,started=false;
-function pos(e){let r=cv.getBoundingClientRect();let p=e.touches?e.touches[0]:e;return [(p.clientX-r.left)*cv.width/r.width,(p.clientY-r.top)*cv.height/r.height];}
-cv.onmousedown=e=>{if(!started)return;drawing=true;let [x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);};
-cv.onmousemove=e=>{if(!drawing)return;let [x,y]=pos(e);cx.lineTo(x,y);cx.stroke();};
-cv.onmouseup=()=>drawing=false;
-cv.ontouchstart=e=>{e.preventDefault();if(!started)return;drawing=true;let [x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);};
-cv.ontouchmove=e=>{e.preventDefault();if(!drawing)return;let [x,y]=pos(e);cx.lineTo(x,y);cx.stroke();};
-cv.ontouchend=()=>drawing=false;
-host.querySelectorAll(".pen-dot").forEach(d=>d.onclick=()=>{col=d.dataset.c;cx.strokeStyle=col;host.querySelectorAll(".pen-dot").forEach(z=>z.classList.remove("sel"));d.classList.add("sel");});
-$("gClose").onclick=()=>{clearInterval(timer);host.innerHTML="";};
-$("gDone").onclick=()=>{
- if(started)return;started=true;$("gDone").classList.add("hidden");
- let cd=3;let cdBox=document.createElement("div");cdBox.className="countdown";cdBox.textContent=cd;host.querySelector(".modal").appendChild(cdBox);
- let ci=setInterval(()=>{cd--;if(cd>0){cdBox.textContent=cd;}else{clearInterval(ci);cdBox.remove();startTimer();}},1000);
-};
-function startTimer(){
- let bar=document.createElement("div");bar.style.cssText="font-weight:600;margin-top:8px";bar.innerHTML=`⏱ <span id="gt">20</span>s`;host.querySelector(".modal").insertBefore(bar,cv);
- timeLeft=20;timer=setInterval(()=>{timeLeft--;if($("gt"))$("gt").textContent=timeLeft;if(timeLeft<=0){clearInterval(timer);endGame();}},1000);
-}
-function endGame(){
- let data=cv.toDataURL("image/png");
- host.querySelector(".modal").innerHTML=`<h3>${lang==="ar"?"انتهى الوقت!":"Time's up!"}</h3>
- <div class="letter">${lang==="ar"?"هل تريد حفظ رسمتك كصورة هذا الطعام، أو المحاولة مرة أخرى بعد دقيقة؟":"Save your drawing as this food's icon, or try again in 1 minute?"}</div>
- <img src="${data}" style="width:100%;border-radius:14px;border:2px solid var(--border);margin:8px 0"/>
- <div class="row">
- <button class="btn" id="gSave">${lang==="ar"?"احفظ PNG":"Save my PNG"}</button>
- <button class="btn sec" id="gRetry" disabled>${lang==="ar"?"حاول بعد 60 ثانية":"Try again in 60s"}</button>
- <button class="btn sec" id="gClose2">${lang==="ar"?"إغلاق":"Close"}</button>
- </div>`;
- let left=60;$("gRetry").disabled=true;
- let rt=setInterval(()=>{left--;$("gRetry").textContent=lang==="ar"?`حاول بعد ${left} ثانية`:`Try again in ${left}s`;if(left<=0){clearInterval(rt);$("gRetry").disabled=false;$("gRetry").textContent=lang==="ar"?"حاول مرة أخرى":"Try again";}},1000);
- $("gRetry").onclick=()=>{clearInterval(rt);openGame();};
- $("gClose2").onclick=()=>{clearInterval(rt);host.innerHTML="";};
- $("gSave").onclick=()=>{
-  let ex=inv.find(x=>x.id===target.id);
-  if(!ex){inv.push({id:target.id,photo:data,emoji:null,bg:null});}else ex.photo=data;
-  save();host.innerHTML="";if(!$("kView").classList.contains("hidden"))renderK();
- };
-}
 }
 function renderK(){
 document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
@@ -341,12 +346,48 @@ let i=ING.find(x=>x.id===id);if(!i||inv.some(x=>x.id===id))return;
 let stage=document.querySelector(".bowl-stage");if(!stage)return;
 let fly=document.createElement("div");fly.className="falling";fly.innerHTML=`<div class="item"><div class="thumb" style="background:linear-gradient(135deg,#ffe3ee,#ffd0e2)">${i.emoji}</div><div class="name">${nm(i)}<small>${ct(i.cat)}</small></div></div>`;
 stage.appendChild(fly);
-setTimeout(()=>{inv.push({id,photo:null,emoji:null,bg:null});save();renderK();fly.remove();},900);
+setTimeout(()=>{inv.push({id,photo:null,emoji:null,bg:null});save();renderK();fly.remove();},850);
 }
 function showSug(q){let box=$("sug");q=q.trim().toLowerCase();if(!q){box.style.display="none";return;}
 let m=ING.filter(i=>!inv.some(x=>x.id===i.id)&&(i.en.toLowerCase().includes(q)||i.ar.includes(q))).slice(0,40);
 box.innerHTML="";if(!m.length){box.innerHTML=`<div style="color:var(--muted)">${t("noMatch")}</div>`;box.style.display="block";return;}
 m.forEach(i=>{let d=document.createElement("div");d.innerHTML=`<span>${i.emoji}</span><span>${nm(i)}</span>`;d.onclick=()=>{addToBasket(i.id);$("q").value="";box.style.display="none";};box.appendChild(d);});box.style.display="block";}
+function renderRecipes(){
+document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$("hRecShop").textContent=t("hRecShop");$("tabKitchen").textContent=t("tabK");$("tabRecipes").textContent=t("tabR");
+let grid=$("recGrid");grid.innerHTML="";
+RECIPES.forEach(r=>{
+ let have=r.ing.filter(x=>inv.some(i=>i.id===x||i.id.startsWith(x+"_")));
+ let miss=r.ing.filter(x=>!inv.some(i=>i.id===x||i.id.startsWith(x+"_")));
+ let card=document.createElement("div");card.className="rec-card";
+ card.innerHTML=`<div class="rec-banner">${r.emoji}<span class="rec-time">${r.time}m</span></div>
+ <div class="rec-body"><div class="rec-title">${lang==="ar"?r.ar:r.en}</div>
+ <div class="rec-meta">${r.kcal} kcal · ${r.ing.length} ingredients</div>
+ <div class="chips-sm">${have.map(x=>`<span class="tag have">✓ ${x}</span>`).join("")}${miss.map(x=>`<span class="tag miss">✗ ${x}</span>`).join("")}</div></div>`;
+ card.onclick=()=>openRecipe(r.id);
+ grid.appendChild(card);
+});
+}
+function openRecipe(id){
+activeRecipe=id;let r=RECIPES.find(x=>x.id===id);if(!r)return;
+let have=r.ing.filter(x=>inv.some(i=>i.id===x||i.id.startsWith(x+"_")));
+let miss=r.ing.filter(x=>!inv.some(i=>i.id===x||i.id.startsWith(x+"_")));
+let related=RECIPES.filter(x=>x.id!==id).map(x=>{
+ let shared=x.ing.filter(i=>r.ing.includes(i)).length;
+ let sameCat=x.cat===r.cat?1:0;
+ return {x,score:shared*3+sameCat*2};
+}).sort((a,b)=>b.score-a.score).slice(0,6).map(o=>o.x);
+let wrap=$("recDetailWrap");wrap.style.display="block";
+wrap.innerHTML=`<div class="rec-detail">
+<h2>${r.emoji} ${lang==="ar"?r.ar:r.en}</h2>
+<div class="hint">${r.kcal} kcal · ${r.time} min · ${lang==="ar"?"فئة":"Category"}: ${r.cat}</div>
+<div class="chips-sm" style="margin-top:10px">${have.map(x=>`<span class="tag have">✓ ${x}</span>`).join("")}${miss.map(x=>`<span class="tag miss">✗ ${x}</span>`).join("")}</div>
+<h2 style="margin-top:18px;font-size:1rem">${lang==="ar"?"وصفات مشابهة":"More like this"}</h2>
+<div class="pinterest-row">${related.map(x=>`<div class="pin-card" data-id="${x.id}"><div class="pin-banner">${x.emoji}</div><div class="rec-body"><div class="rec-title" style="font-size:.88rem">${lang==="ar"?x.ar:x.en}</div><div class="rec-meta">${x.kcal} kcal · ${x.time}m</div></div></div>`).join("")}</div>
+</div>`;
+wrap.querySelectorAll(".pin-card").forEach(c=>c.onclick=()=>{openRecipe(c.dataset.id);window.scrollTo({top:0,behavior:"smooth"});});
+window.scrollTo({top:0,behavior:"smooth"});
+}
 function openCustomize(id){
 let item=inv.find(x=>x.id===id);if(!item)return;let i=ING.find(x=>x.id===id);
 let host=$("modalHost");host.innerHTML=`<div class="modal-back" id="mb"><div class="modal"><h3>${nm(i)}</h3>
@@ -359,19 +400,86 @@ host.querySelectorAll(".swatch").forEach(s=>s.onclick=()=>{item.bg=s.dataset.c;s
 host.querySelectorAll(".emoji-grid button").forEach(b=>b.onclick=()=>{item.emoji=b.dataset.e;item.photo=null;save();renderK();});
 $("mUpload").onclick=()=>{pend=id;$("file").click();host.innerHTML="";};
 }
+function openSupport(){
+let host=$("modalHost");
+host.innerHTML=`<div class="modal-back" id="mb"><div class="modal"><h3>💌 ${lang==="ar"?"ادعم المبدعة":"Support the creator"}</h3>
+<div class="letter"><p>${lang==="ar"?"مرحباً، أنا صانعة هذا الموقع. هل يمكنك دعمي من فضلك؟ ليس لدي حساب بنكي، لكنني سأستفيد حقاً من أي اشتراك أو أي مساعدة أخرى. يمكنك التواصل معي على هذا البريد لإصلاح الأخطاء أو إذا أردت المساعدة في إضافة لغات جديدة.":"Hi, I'm the creator. Can you please support me? I don't have a bank account, but I would really use a subscription or something else. You can contact me at this email to fix bugs or if you want to help add more languages."}</p>
+<p style="font-weight:600">${EMAIL}</p></div>
+<div class="row"><a class="btn" href="mailto:${EMAIL}?subject=Supporting%20Kitchen%20Inventory">${lang==="ar"?"راسلني":"Email me"}</a><button class="btn sec" id="mClose">${lang==="ar"?"إغلاق":"Close"}</button></div>
+<p class="hint">${lang==="ar"?"ملاحظة: بياناتك محفوظة في متصفحك فقط.":"Note: data is stored in your browser only."}</p></div></div>`;
+$("mb").onclick=e=>{if(e.target.id==="mb")host.innerHTML="";};
+$("mClose").onclick=()=>host.innerHTML="";
+}
+function openGame(){
+let target=ING[Math.floor(Math.random()*BASE.length)];
+let host=$("modalHost");
+host.innerHTML=`<div class="modal-back" id="mb"><div class="modal">
+<h3>${lang==="ar"?"ارسم:":"Draw:"} ${nm(target)}</h3>
+<div class="hint">${lang==="ar"?"ستظهر كلمة طعام. لديك 20 ثانية لرسمها. اختر لوناً وارسم!":"A food name will appear. You have 20 seconds to draw it. Pick a color and draw!"}</div>
+<div class="pen-row">${PENCOLORS.map((c,i)=>`<div class="pen-dot${i===0?" sel":""}" style="background:${c}" data-c="${c}"></div>`).join("")}</div>
+<canvas id="gc" width="360" height="210"></canvas>
+<div class="row" style="margin-top:10px"><button class="btn" id="gDone">${lang==="ar"?"فهمت! ابدأ":"Got it! Start"}</button><button class="btn sec" id="gClose">${lang==="ar"?"إغلاق":"Close"}</button></div>
+<div id="gStage"></div></div></div>`;
+let cv=$("gc"),cx=cv.getContext("2d");cx.lineWidth=6;cx.lineCap="round";cx.strokeStyle=PENCOLORS[0];
+let drawing=false,timer=null,started=false;
+function pos(e){let r=cv.getBoundingClientRect();let p=e.touches?e.touches[0]:e;return [(p.clientX-r.left)*cv.width/r.width,(p.clientY-r.top)*cv.height/r.height];}
+cv.onmousedown=e=>{if(!started)return;drawing=true;let [x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);};
+cv.onmousemove=e=>{if(!drawing)return;let [x,y]=pos(e);cx.lineTo(x,y);cx.stroke();};
+cv.onmouseup=()=>drawing=false;
+cv.ontouchstart=e=>{e.preventDefault();if(!started)return;drawing=true;let [x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);};
+cv.ontouchmove=e=>{e.preventDefault();if(!drawing)return;let [x,y]=pos(e);cx.lineTo(x,y);cx.stroke();};
+cv.ontouchend=()=>drawing=false;
+host.querySelectorAll(".pen-dot").forEach(d=>d.onclick=()=>{cx.strokeStyle=d.dataset.c;host.querySelectorAll(".pen-dot").forEach(z=>z.classList.remove("sel"));d.classList.add("sel");});
+$("gClose").onclick=()=>{clearInterval(timer);host.innerHTML="";};
+$("gDone").onclick=()=>{
+ if(started)return;started=true;$("gDone").classList.add("hidden");
+ let cd=3;let cdBox=document.createElement("div");cdBox.className="countdown";cdBox.textContent=cd;host.querySelector(".modal").appendChild(cdBox);
+ let ci=setInterval(()=>{cd--;if(cd>0)cdBox.textContent=cd;else{clearInterval(ci);cdBox.remove();startTimer();}},1000);
+};
+function startTimer(){
+ let bar=document.createElement("div");bar.style.cssText="font-weight:600;margin-top:8px";bar.innerHTML=`⏱ <span id="gt">20</span>s`;host.querySelector(".modal").insertBefore(bar,cv);
+ let timeLeft=20;timer=setInterval(()=>{timeLeft--;if($("gt"))$("gt").textContent=timeLeft;if(timeLeft<=0){clearInterval(timer);endGame();}},1000);
+}
+function endGame(){
+ let data=cv.toDataURL("image/png");
+ host.querySelector(".modal").innerHTML=`<h3>${lang==="ar"?"انتهى الوقت!":"Time's up!"}</h3>
+ <div class="letter">${lang==="ar"?"احفظ رسمتك أو حاول بعد دقيقة.":"Save your drawing or try again in 1 minute."}</div>
+ <img src="${data}" style="width:100%;border-radius:14px;border:2px solid var(--border);margin:8px 0"/>
+ <div class="row">
+ <button class="btn" id="gSave">${lang==="ar"?"احفظ PNG":"Save my PNG"}</button>
+ <button class="btn sec" id="gRetry" disabled>${lang==="ar"?"حاول بعد 60 ثانية":"Try again in 60s"}</button>
+ <button class="btn sec" id="gClose2">${lang==="ar"?"إغلاق":"Close"}</button>
+ </div>`;
+ let left=60;
+ let rt=setInterval(()=>{left--;$("gRetry").textContent=lang==="ar"?`حاول بعد ${left} ثانية`:`Try again in ${left}s`;if(left<=0){clearInterval(rt);$("gRetry").disabled=false;$("gRetry").textContent=lang==="ar"?"حاول مرة أخرى":"Try again";}},1000);
+ $("gRetry").onclick=()=>{clearInterval(rt);openGame();};
+ $("gClose2").onclick=()=>{clearInterval(rt);host.innerHTML="";};
+ $("gSave").onclick=()=>{let ex=inv.find(x=>x.id===target.id);if(!ex)inv.push({id:target.id,photo:data,emoji:null,bg:null});else ex.photo=data;save();host.innerHTML="";if(!$("kView").classList.contains("hidden"))renderK();};
+}
+}
+function switchTab(tab){
+currentTab=tab;
+$("tabKitchen").classList.toggle("on",tab==="kitchen");
+$("tabRecipes").classList.toggle("on",tab==="recipes");
+$("kView").classList.toggle("hidden",tab!=="kitchen");
+$("recView").classList.toggle("hidden",tab!=="recipes");
+if(tab==="kitchen")renderK();else{renderRecipes();$("recDetailWrap").style.display="none";}
+}
 $("q").oninput=e=>showSug(e.target.value);
 $("addBtn").onclick=()=>{let q=$("q").value.trim().toLowerCase();if(!q)return;let f=ING.find(i=>i.en.toLowerCase()===q||i.ar===q.trim())||ING.find(i=>i.en.toLowerCase().includes(q)||i.ar.includes(q.trim()));if(f)addToBasket(f.id);};
 $("file").onchange=e=>{let file=e.target.files[0];if(!file||!pend)return;let r=new FileReader();r.onload=ev=>{let im=new Image();im.onload=()=>{let c=document.createElement("canvas"),sc=Math.min(1,400/im.width);c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);let item=inv.find(x=>x.id===pend);if(item){item.photo=c.toDataURL("image/jpeg",.8);save();renderK();}pend=null;};im.src=ev.target.result;};r.readAsDataURL(file);};
-$("langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";save();if($("kView").classList.contains("hidden"))renderOb();else renderK();};
+$("langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";save();if(!$("obView").classList.contains("hidden"))renderOb();else if(currentTab==="recipes")renderRecipes();else renderK();};
 $("prevBtn").onclick=()=>{step=Math.max(0,step-1);renderOb();};
 $("nextBtn").onclick=()=>{let S=stepsList();if(step<S.length-1){step++;renderOb();}else calc();};
-$("goKitchen").onclick=()=>{$("obView").classList.add("hidden");$("kView").classList.remove("hidden");$("editBtn").classList.remove("hidden");renderK();};
-$("editBtn").onclick=()=>{$("kView").classList.add("hidden");$("obView").classList.remove("hidden");renderOb();};
+$("goKitchen").onclick=()=>{$("obView").classList.add("hidden");$("tabs").classList.remove("hidden");$("editBtn").classList.remove("hidden");switchTab("kitchen");};
+$("editBtn").onclick=()=>{$("tabs").classList.add("hidden");$("kView").classList.add("hidden");$("recView").classList.add("hidden");$("obView").classList.remove("hidden");renderOb();};
+$("tabKitchen").onclick=()=>switchTab("kitchen");
+$("tabRecipes").onclick=()=>switchTab("recipes");
 $("gameBtn").onclick=openGame;
 $("supportBtn").onclick=openSupport;
 $("supportFoot").onclick=openSupport;
 renderOb();
-if(prof){Object.assign(draft,prof);}
+if(prof)Object.assign(draft,prof);
 </script>
 </body>
 </html>
